@@ -30,7 +30,7 @@
 |---|---|---|---|---|---|
 | 1 | **边缘节点 EdgeNova** | **全站唯一主推** | `https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9` | 匹配（#22） | 完整（9 款基础/定制产品、月付 ¥15 起、年付 ¥98 起、IPLC 宣传）；首页、推荐页、排行榜均设为唯一重点主推卷轴模块 |
 | 2 | **极连云** | 次级重点收录 | `https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5` | 匹配（#19） | 完整（月付 ¥18 起、年付 ¥96 起、IPLC/IEPL 资料）；记录历史价格倒挂提示 |
-| 3 | **光年梯** | 次级重点收录 | `https://Rumors.gntaff.com/#/?code=5bgItxnH` | 匹配（#20） | 完整（月付 ¥18 起、年付 ¥89 起、IPLC/定制 IEPL 资料） |
+| 3 | **光年梯** | 次级重点收录 | `https://gnt001.gntvipaff.cc/#/?code==5bgItxnH` | 匹配（#20） | 完整（月付 ¥18 起、年付 ¥89 起、IPLC/定制 IEPL 资料） |
 | 4 | **速界 SuJie** | 标准档案收录 | `https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY` | 匹配（#24） | 完整（月付 ¥15 起、年付 ¥90 起、IPLC 资料） |
 | 5 | **快狸 KuaiLi** | 标准档案收录 | `https://yj2081.kuailiaff.com/#/register?code=531W9eSU` | 匹配（#25） | 完整（月付 ¥15 起、年付 ¥120 起、IEPL 资料） |
 | 6 | **可信云** | 标准档案收录 | `https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx` | 匹配（#23） | 完整（月付 ¥15 起、年付 ¥96 起、IEPL 资料） |

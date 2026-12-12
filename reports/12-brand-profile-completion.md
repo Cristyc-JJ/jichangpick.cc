@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|
 | 01 | 边缘节点 EdgeNova | `/brands/edgenova/` | **唯一重点主推** | **已核验**（月付/年付/不限时完整录入） | `https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9` |
 | 02 | 极连云 JiLianYun | `/brands/jilianyun/` | 标准档案 | **已核验** | `https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5` |
-| 03 | 光年梯 Lightyear | `/brands/lightyear/` | 标准档案 | **已核验** | `https://Rumors.gntaff.com/#/?code=5bgItxnH` |
+| 03 | 光年梯 Lightyear | `/brands/lightyear/` | 标准档案 | **已核验** | `https://gnt001.gntvipaff.cc/#/?code==5bgItxnH` |
 | 04 | 速界 SpeedWorld | `/brands/speedworld/` | 标准档案 | **已核验** | `https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY` |
 | 05 | 快狸 KuaiLi | `/brands/kuaili/` | 标准档案 | **已核验** | `https://yj2081.kuailiaff.com/#/register?code=531W9eSU` |
 | 06 | 可信云 Kosing Cloud | `/brands/kosing/` | 标准档案 | **已核验** | `https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx` |

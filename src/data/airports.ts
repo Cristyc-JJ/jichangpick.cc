@@ -245,8 +245,8 @@ const RAW_AIRPORTS: Omit<
     tierLabel: '品牌资料收录',
     dataStatus: 'verified_archive',
     positioning: '¥18/110GB 入门月付、¥89 轻量年付与定制 IEPL 专线',
-    registrationUrl: 'https://Rumors.gntaff.com/#/?code=5bgItxnH',
-    officialDomain: 'Rumors.gntaff.com',
+    registrationUrl: 'https://gnt001.gntvipaff.cc/#/?code==5bgItxnH',
+    officialDomain: 'gnt001.gntvipaff.cc',
     foundedYear: '2025 年（历史资料）',
     minMonthlyPrice: 18,
     minMonthlyQuotaGb: 110,
@@ -302,7 +302,7 @@ const RAW_AIRPORTS: Omit<
     faqs: [
       { q: '光年梯 ¥89 年付适合看 4K 视频吗？', a: '¥89 年付每月仅 50GB，不适合长期看 4K 视频，更适合轻度网页查阅和 AI 对话；高频影音建议选择 ¥18/110GB 或 ¥34/220GB 档位。' },
     ],
-    sourceUrls: ['https://Rumors.gntaff.com/#/?code=5bgItxnH'],
+    sourceUrls: ['https://gnt001.gntvipaff.cc/#/?code==5bgItxnH'],
     lastVerified: '2026-12-12',
   },
   {
