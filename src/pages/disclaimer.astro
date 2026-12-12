@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="免责声明｜机场精选 JiChang Pick"
+  description="机场精选（jichangpick.cc）免责声明：明确资料时效性、不构成性能承诺及外部服务商责任边界。"
+>
+  <PageHeader
+    title="免责声明"
+    subtitle="请在使用本站信息进行消费决策或软件配置前仔细阅读以下声明。"
+    badge="站点政策"
+    breadcrumbs={[{ label: '免责声明' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2>一、信息时效与价格变动</h2>
+    <p>
+      机场服务商的套餐定价、流量额度、优惠码及节点地区可能随时调整。本站展示的数据仅反映核验日期时的历史档案状态，购买前请务必以官网实时结算页为准。
+    </p>
+    <h2>二、无实测担保声明</h2>
+    <p>
+      本站未开展真实晚高峰测速前，不对任何品牌的实际带宽、延迟、丢包率或流媒体/AI 解锁率作出保证。建议优先通过月付小包在个人网络环境中验证。
+    </p>
+    <h2>三、完整条款入口</h2>
+    <p>更完整的 13 项使用规则与责任边界请参阅 <a href="/terms/">使用条款与免责声明</a>。</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.22rem; margin: 20px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+</style>

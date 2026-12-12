@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" fill="none">
+  <rect x="30" y="8" width="120" height="72" rx="14" fill="#F7F2E8" stroke="#516A72" stroke-width="2"/>
+  <path d="M40 66 Q65 28 92 48 T140 32 L140 72 L40 72 Z" fill="#516A72" fill-opacity="0.24"/>
+  <path d="M40 70 Q72 40 100 58 T140 46 L140 74 L40 74 Z" fill="#1F1B18" fill-opacity="0.86"/>
+  <rect x="116" y="16" width="22" height="22" rx="4" fill="#B44735"/>
+  <text x="127" y="31.5" font-family="serif" font-size="13" font-weight="bold" fill="#F7F2E8" text-anchor="middle">精</text>
+  <text x="90" y="100" font-family="serif" font-size="18" font-weight="bold" fill="#1F1B18" text-anchor="middle" letter-spacing="2">机场精选</text>
+  <text x="90" y="114" font-family="sans-serif" font-size="9.5" fill="#516A72" text-anchor="middle" letter-spacing="1">JiChang Pick</text>
+</svg>

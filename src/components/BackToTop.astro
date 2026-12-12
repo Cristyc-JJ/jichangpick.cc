@@ -1,0 +1,56 @@
+<button
+  type="button"
+  id="backToTopBtn"
+  class="seal-top-btn"
+  aria-label="返回页面顶部"
+  title="返回顶部"
+  hidden
+>
+  <span class="seal-top-char" aria-hidden="true">顶</span>
+</button>
+
+<script>
+  const btn = document.getElementById('backToTopBtn');
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!btn) return;
+      btn.hidden = window.scrollY < 360;
+    },
+    { passive: true }
+  );
+
+  btn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+<style>
+  .seal-top-btn {
+    position: fixed;
+    right: 20px;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    border: 2px solid rgba(247, 242, 232, 0.85);
+    background: var(--seal-red);
+    color: var(--xuan-paper);
+    font-family: var(--font-serif);
+    font-weight: 800;
+    font-size: 1rem;
+    box-shadow: var(--shadow-seal);
+    cursor: pointer;
+    z-index: 80;
+    transition: transform 0.2s var(--ease-ink), background-color 0.2s ease;
+  }
+
+  .seal-top-btn:hover {
+    background: var(--seal-red-hover);
+    transform: translateY(-3px);
+  }
+
+  .seal-top-btn:active {
+    transform: scale(0.95);
+  }
+</style>

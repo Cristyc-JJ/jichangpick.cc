@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { BRANDS, PRIMARY_BRAND, SECONDARY_BRANDS } from '../data/brands';
+import { SITE_CONFIG } from '../data/site';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: '2026–2027 机场推荐指南｜稳定高速高性价比机场选购框架',
+    dateModified: SITE_CONFIG.updatedAt,
+    publisher: { '@type': 'Organization', name: SITE_CONFIG.brandName },
+  },
+];
+---
+
+<BaseLayout
+  title="2026–2027 机场推荐｜高速稳定、高性价比梯子推荐与选购指南｜机场精选"
+  description="2026–2027 机场推荐专题：聚焦边缘节点 EdgeNova 唯一重点主推解析、极连云与光年梯次级参考，以及月付试错、线路口径与客户端兼容选购逻辑。"
+  schemas={schemas}
+>
+  <PageHeader
+    title="2026–2027 机场推荐专题指南"
+    subtitle="以“低门槛月付试错 → 核验线路与倍率 → 客户端稳定适配”为核心决策链，避免盲目购买高价长周期套餐。"
+    badge="核心支柱专题"
+    breadcrumbs={[{ label: '机场推荐' }]}
+    coverImg="/images/ink/airport-recommend.webp"
+    coverAlt="2026–2027机场推荐专题配图"
+  />
+
+  <section class="prose-card ink-card">
+    <h2>一、核心结论：2026–2027 怎么选才不容易踩坑？</h2>
+    <p>
+      在“机场推荐 / 梯子推荐”检索需求中，多数新手最容易犯的错误是直接被“不限速”“全解锁”“年付超低折合价”吸引而一次性购入长周期套餐。机场精选（jichangpick.cc）建议遵循三步原则：<strong>先用 ¥15–¥25 月付小包在本地宽带晚高峰实测 1–2 周；确认客户端与常用服务（如 ChatGPT、流媒体）匹配；再根据实际月流量决定是否升级或切换周期。</strong>
+    </p>
+
+    <div class="callout-primary">
+      <div class="cp-head">
+        <span class="seal-badge">全站唯一重点主推</span>
+        <h3>{PRIMARY_BRAND.name} {PRIMARY_BRAND.englishName}</h3>
+      </div>
+      <p>
+        综合套餐梯度完整度与入门门槛，本站唯一重点主推 <strong>{PRIMARY_BRAND.name}</strong>：提供 ¥{PRIMARY_BRAND.minMonthlyPrice}/月（{PRIMARY_BRAND.minMonthlyQuotaGb}GB）体验小包、¥22/月（120GB）极界标准版、¥{PRIMARY_BRAND.minAnnualPrice}/年轻量年付以及 ¥100 / ¥399 永久不限时流量包，标注 IPLC 专线架构、1 倍率与不限设备数。
+      </p>
+      <div class="cp-actions">
+        <a href={PRIMARY_BRAND.officialUrl} target="_blank" rel="noopener" class="btn btn-seal">前往边缘节点官方入口</a>
+        <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn btn-paper">查看完整品牌档案</a>
+      </div>
+    </div>
+
+    <h2>二、次级重点与其余品牌参考定位</h2>
+    <p>
+      除唯一主推的边缘节点外，本站将 <strong>{SECONDARY_BRANDS.map((b) => b.name).join('、')}</strong> 列为次级重点收录，其余 9 家（速界、快狸、可信云、大佬云及 5 家待补充核验品牌）均作为标准品牌档案公开展示：
+    </p>
+    <ul>
+      {SECONDARY_BRANDS.map((b) => (
+        <li>
+          <strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong>：月付 ¥{b.minMonthlyPrice}（{b.minMonthlyQuotaGb}GB）起，年付 ¥{b.minAnnualPrice} 起，{b.lineSummary}。
+        </li>
+      ))}
+      <li>
+        <strong>标准档案品牌</strong>：共有 {BRANDS.length - 3} 家，其中速界、快狸、可信云、大佬云含完整历史套餐表，云界线、环球梯、闪电鼠、榴莲云、神行加速暂保留官方入口并标为待核验。
+      </li>
+    </ul>
+
+    <h2>三、按预算与场景直达细分专题</h2>
+    <div class="sub-links-grid">
+      <a href="/stable-airport/" class="sub-pill ink-card">稳定机场推荐 →</a>
+      <a href="/value-airport/" class="sub-pill ink-card">高性价比机场 →</a>
+      <a href="/monthly-airport/" class="sub-pill ink-card">月付机场推荐 →</a>
+      <a href="/cheap-airport/" class="sub-pill ink-card">便宜机场推荐 →</a>
+      <a href="/iplc-iepl-airport/" class="sub-pill ink-card">IPLC / IEPL 专线 →</a>
+      <a href="/clash-airport/" class="sub-pill ink-card">Clash 机场推荐 →</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose-card {
+    padding: 24px 26px;
+  }
+  .prose-card h2 {
+    font-size: 1.32rem;
+    margin: 24px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border-ink);
+  }
+  .prose-card h2:first-child {
+    margin-top: 0;
+  }
+  .callout-primary {
+    margin: 18px 0;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(180, 71, 53, 0.3);
+    border-left: 4px solid var(--seal-red);
+    background: rgba(180, 71, 53, 0.04);
+  }
+  .cp-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .cp-head h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .cp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .sub-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .sub-pill {
+    padding: 12px 14px;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+</style>

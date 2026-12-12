@@ -1,0 +1,41 @@
+---
+import RankingTopicTemplate from '../../components/RankingTopicTemplate.astro';
+import { VERIFIED_AIRPORTS } from '../../data/airports';
+
+const sorted = [...VERIFIED_AIRPORTS].sort((a, b) => (a.minMonthlyPrice ?? 999) - (b.minMonthlyPrice ?? 999));
+
+const rows = sorted.map((b) => ({
+  brand: b,
+  highlightMetric: `¥${b.minMonthlyPrice} / 月（${b.minMonthlyQuotaGb}GB）`,
+  criteriaNote: b.tier === 'primary' ? '全站主推 · 另含 ¥22/120GB 极界标准月付' : `${b.concurrentDevices} · 退款：${b.refundPolicy}`,
+}));
+---
+
+<RankingTopicTemplate
+  title="月付机场推荐榜｜¥15–¥20低预算月付试错套餐对比 - 机场精选"
+  description="月付机场推荐榜：整理支持单月付费、低门槛试错的机场品牌与月付套餐价格，帮助用户避开年付锁死风险。"
+  h1="月付机场推荐榜"
+  subtitle="按月付最低门槛从低到高整理，聚焦灵活试错、低沉没成本与多端通用订阅支持。"
+  badge="月付专题榜"
+  breadcrumbLabel="月付机场推荐"
+  canonicalPath="/rankings/monthly-airports/"
+  introParagraphs={[
+    '在尚未用自家宽带测试过晚高峰稳定性之前，月付永远是最稳妥的消费方式。哪怕某家服务商不适合你的本地网络，单月 ¥15–¥20 的试错成本也能让你随时止损。',
+    '目前 7 家已核验品牌全部支持月付起步，其中 4 家提供 ¥15 体验档，2 家为 ¥18 档，1 家为 ¥19.99 档。',
+  ]}
+  criteriaList={[
+    '单月最低实付金额在 ¥15–¥20 区间。',
+    '核对体验小包是否被排除在优惠码之外（如边缘节点 xk808 排除体验小包）。',
+    '优先支持通用订阅导入，方便日后随时切换机场。',
+  ]}
+  rows={rows}
+  metricColumnLabel="最低月付套餐"
+  faqs={[
+    { q: '月付机场会自动从微信或支付宝扣款续费吗？', a: '通常不会自动扣款，多数机场面板采用手动下单续费，到期后不续费即停止服务。' },
+    { q: '¥15 月付小包够用一个月吗？', a: '50GB–60GB 足够日常网页查阅、AI 工具对话和少量 1080P 视频；频繁看 4K 建议直接选 ¥22–¥25 档。' },
+  ]}
+  relatedArticles={[
+    { title: '机场月付套餐购买前应该核对哪些条件', href: '/articles/08-monthly-plan-checklist/' },
+    { title: '第一次购买机场应该怎样制定自己的套餐预算', href: '/articles/18-first-time-buyer-budget/' },
+  ]}
+/>

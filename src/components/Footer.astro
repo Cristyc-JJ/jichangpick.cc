@@ -1,0 +1,246 @@
+---
+import { FOOTER_CONFIG, SITE_CONFIG } from '../data/site';
+---
+
+<footer class="ink-footer" data-ink-reveal>
+  <!-- 页脚底部背景装饰 -->
+  <img
+    src="/images/ink/cloud-long.svg"
+    alt=""
+    aria-hidden="true"
+    class="footer-cloud cloud-drift-right"
+    width="1200"
+    height="100"
+  />
+  <img
+    src="/images/ink/hero-mountain-layer.webp"
+    alt=""
+    aria-hidden="true"
+    class="footer-mountain-img"
+    loading="lazy"
+    width="1920"
+    height="700"
+  />
+
+  <div class="container footer-inner">
+    <!-- 严格三栏主体结构 -->
+    <div class="footer-grid">
+      <!-- 第一栏｜品牌介绍 -->
+      <section class="footer-col" aria-label="品牌介绍">
+        <div class="footer-brand">
+          <img
+            src="/images/ink/logo-square.svg"
+            alt="机场精选徽印 Logo"
+            class="footer-logo-img"
+            width="40"
+            height="40"
+            loading="lazy"
+          />
+          <div>
+            <h2 class="footer-brand-name">{FOOTER_CONFIG.brandIntro.title}</h2>
+            <p class="footer-tagline">{FOOTER_CONFIG.brandIntro.positioning}</p>
+          </div>
+        </div>
+        <p class="footer-scope">{FOOTER_CONFIG.brandIntro.scope}</p>
+      </section>
+
+      <!-- 第二栏｜核心导航 -->
+      <nav class="footer-col" aria-label="核心导航">
+        <h3 class="footer-heading">核心导航</h3>
+        <ul class="footer-links">
+          {FOOTER_CONFIG.coreNav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- 第三栏｜知识与服务 -->
+      <nav class="footer-col" aria-label="知识与服务">
+        <h3 class="footer-heading">知识与服务</h3>
+        <ul class="footer-links">
+          {FOOTER_CONFIG.knowledgeAndService.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <!-- 底部政策导航（固定七项） -->
+    <nav class="footer-policy" aria-label="站点政策与地图">
+      <ul class="policy-list">
+        {FOOTER_CONFIG.policyLinks.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="footer-bottom">
+      <p>
+        © 2026 {SITE_CONFIG.brandName} ({SITE_CONFIG.domain}) · 资料更新日期：{SITE_CONFIG.updatedAt}
+      </p>
+      <p class="footer-seal-note">把机场信息看清楚，再决定怎么选</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ink-footer {
+    position: relative;
+    background: linear-gradient(180deg, rgba(247, 242, 232, 0.88) 0%, #ECE4D3 100%);
+    border-top: 1px solid var(--border-ink-strong);
+    padding-top: 44px;
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+
+  .footer-cloud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    pointer-events: none;
+    opacity: 0.65;
+  }
+
+  .footer-mountain-img {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    object-position: center bottom;
+    opacity: 0.14;
+    pointer-events: none;
+  }
+
+  .footer-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-ink);
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 36px;
+    }
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .footer-logo-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .footer-brand-name {
+    font-size: 1.15rem;
+    margin: 0 0 2px;
+  }
+
+  .footer-tagline {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--qingdai-dark);
+    font-weight: 600;
+  }
+
+  .footer-scope {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.7;
+  }
+
+  .footer-heading {
+    font-size: 1rem;
+    margin: 0 0 12px;
+    color: var(--ink-black);
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border-ink);
+  }
+
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: 0.92rem;
+    color: var(--ink-black);
+  }
+
+  .footer-links a:hover {
+    color: var(--seal-red);
+    text-decoration: underline;
+  }
+
+  .footer-policy {
+    padding: 18px 0 12px;
+  }
+
+  .policy-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+  }
+
+  .policy-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .policy-list a:hover {
+    color: var(--seal-red);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    padding-right: 64px;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+</style>

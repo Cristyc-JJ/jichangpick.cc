@@ -1,0 +1,41 @@
+:root {
+  /* 国风水墨色彩系统 */
+  --ink-black: #1F1B18;
+  --ink-muted: #5F584F;
+  --ink-light: #8B8378;
+  --xuan-paper: #F7F2E8;
+  --xuan-card: #FCF9F2;
+  --xuan-elevated: #FFFDF8;
+  --qingdai: #516A72;
+  --qingdai-dark: #3B5057;
+  --zhuqing: #6E8B74;
+  --seal-red: #B44735;
+  --seal-red-hover: #963626;
+  --mist-cyan: #DCE7E2;
+  --cloud-gray: #C9D4D7;
+
+  /* 语义与边框 */
+  --border-ink: rgba(31, 27, 24, 0.12);
+  --border-ink-strong: rgba(31, 27, 24, 0.24);
+  --shadow-ink-sm: 0 4px 16px rgba(31, 27, 24, 0.05);
+  --shadow-ink-md: 0 10px 30px rgba(31, 27, 24, 0.08);
+  --shadow-seal: 0 6px 18px rgba(180, 71, 53, 0.22);
+
+  /* 字体 */
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+
+  /* 圆角与间距 */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --container-max: 1280px;
+  --sidebar-width: 290px;
+  --header-height: 66px;
+
+  /* 动效节奏 */
+  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+}

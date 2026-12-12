@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#F7F2E8" stroke="#516A72" stroke-width="2"/>
+  <path d="M10 46 Q22 26 32 36 T54 28 L54 52 L10 52 Z" fill="#516A72" opacity="0.22"/>
+  <path d="M10 48 Q24 32 36 42 T54 36 L54 54 L10 54 Z" fill="#1F1B18" opacity="0.82"/>
+  <rect x="40" y="12" width="14" height="14" rx="3" fill="#B44735"/>
+  <text x="47" y="22.5" font-family="serif" font-size="9" font-weight="bold" fill="#F7F2E8" text-anchor="middle">精</text>
+</svg>

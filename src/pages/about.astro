@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE_CONFIG } from '../data/site';
+---
+
+<BaseLayout
+  title="关于我们｜机场精选 JiChang Pick（jichangpick.cc）站点定位与核验原则"
+  description="了解机场精选（jichangpick.cc）的站点定位、机场推荐排行榜原则、12 家机场品牌档案收录规范以及事实核验口径。"
+>
+  <PageHeader
+    title="关于机场精选（JiChang Pick）"
+    subtitle="专注2026–2027机场推荐排行榜、12家机场品牌资料档案整理与套餐价格同口径对比。"
+    badge="站点档案"
+    breadcrumbs={[{ label: '关于我们' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2>一、我们的定位与服务范围</h2>
+    <p>
+      <strong>{SITE_CONFIG.brandName}（{SITE_CONFIG.englishName} · {SITE_CONFIG.domain}）</strong> 专注于中文机场推荐、机场排行榜、12 家机场品牌档案整理、月付/年付/一次性套餐价格同口径对比、Clash/Shadowrocket 客户端官方教程与线路协议科普。
+    </p>
+
+    <h2>二、事实核验与商业主推透明原则</h2>
+    <ul>
+      <li><strong>唯一重点主推</strong>：全站明确将「边缘节点 EdgeNova」设为唯一重点主推品牌，极连云与光年梯作为次级重点收录，其余 9 家做标准档案收录。</li>
+      <li><strong>不伪造测速与评价</strong>：未执行真实多时段晚高峰测速前，绝不虚构延迟、下载速度、解锁结果或虚拟用户评价。</li>
+      <li><strong>未收录资料留空待核</strong>：对于原始档案库中暂未涵盖的品牌（云界线、环球梯、闪电鼠、榴莲云、神行加速），仅保留用户确认的官方注册入口，套餐与线路标为待核验。</li>
+    </ul>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.24rem; margin: 20px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+</style>

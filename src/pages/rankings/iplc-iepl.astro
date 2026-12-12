@@ -1,0 +1,39 @@
+---
+import RankingTopicTemplate from '../../components/RankingTopicTemplate.astro';
+import { VERIFIED_AIRPORTS } from '../../data/airports';
+
+const rows = VERIFIED_AIRPORTS.map((b) => ({
+  brand: b,
+  highlightMetric: b.lineArchitecture,
+  criteriaNote: `地区：${b.regions.slice(0, 4).join('、')}等 · 协议：${b.protocols[0]}`,
+}));
+---
+
+<RankingTopicTemplate
+  title="IPLC / IEPL机场专题榜｜专线线路资料与测试边界对照 - 机场精选"
+  description="IPLC / IEPL机场专题榜：整理品牌公开资料中标注 IPLC 或 IEPL 专线架构的机场档案，严格区分官方线路宣传与独立实测证据。"
+  h1="IPLC / IEPL 专线机场专题榜"
+  subtitle="严格区分品牌公开线路资料与实际测试证据，不将专线营销名词直接等同于实测性能。"
+  badge="专线专题榜"
+  breadcrumbLabel="IPLC / IEPL 专线"
+  canonicalPath="/rankings/iplc-iepl/"
+  introParagraphs={[
+    'IPLC（国际专线租用电路）与 IEPL（国际以太网专线）属于跨境点对点内网传输通道，在架构原理上不经过公网国际拥堵出口，因此成为中高端机场的核心卖点。',
+    '但同一家机场内部不同套餐可能混用不同线路（如大佬云区分 IEPL 与 IPLC 档位），且公开线路声明并不等同于物理独享带宽。',
+  ]}
+  criteriaList={[
+    '明确标注各品牌的线路宣传口径（IPLC / IEPL / 分档专线）。',
+    '核查倍率（均为常规 1x）与设备限制，避免专线高倍率隐性扣流。',
+    '注明“公开资料整理，非物理抓包或晚高峰实测”。',
+  ]}
+  rows={rows}
+  metricColumnLabel="专线架构资料"
+  faqs={[
+    { q: 'IPLC 和 IEPL 哪个更好？', a: '两者同属内网专线体系，IEPL 基于以太网架构在弹性调度上更现代；实际使用体验主要取决于入口带宽冗余和节点同时在线人数，而非单纯的名称差异。' },
+    { q: '怎么验证某家机场是不是真的用了专线？', a: '普通用户无法物理查验运营商电路，建议通过晚高峰 20:00–23:00 的连续月付实测来检验实际丢包与响应表现。' },
+  ]}
+  relatedArticles={[
+    { title: '机场推荐对比表应该看哪些字段：线路、流量、价格与设备规则', href: '/articles/03-comparison-table-fields/' },
+    { title: '机场品牌推荐之前应该核对哪些公开资料', href: '/articles/05-brand-public-info-checklist/' },
+  ]}
+/>

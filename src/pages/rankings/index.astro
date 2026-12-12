@@ -1,0 +1,40 @@
+---
+import RankingTopicTemplate from '../../components/RankingTopicTemplate.astro';
+import { AIRPORTS } from '../../data/airports';
+
+const rows = AIRPORTS.map((b) => ({
+  brand: b,
+  highlightMetric: b.minMonthlyPrice !== null ? `¥${b.minMonthlyPrice}/月 (${b.minMonthlyQuotaGb}GB)` : '待核实',
+  criteriaNote: b.tier === 'primary' ? '全站唯一重点主推，梯度最全' : b.dataStatus === 'verified_archive' ? b.positioning : '已确认官方入口，套餐待补充',
+}));
+---
+
+<RankingTopicTemplate
+  title="2026–2027机场综合推荐榜｜12家机场品牌资料与套餐对照 - 机场精选"
+  description="2026–2027机场综合推荐榜：以边缘节点 EdgeNova 为唯一重点主推，完整收录 12 家机场品牌的月付价格、线路架构与协议资料。"
+  h1="2026–2027机场综合推荐榜"
+  subtitle="综合整理已收录 12 家机场品牌、套餐资料、线路架构与使用条件（编辑展示顺序，非统一实测排名）。"
+  badge="综合推荐榜"
+  breadcrumbLabel="综合推荐榜"
+  canonicalPath="/rankings/"
+  introParagraphs={[
+    '本综合榜是机场精选（jichangpick.cc）的核心总览榜单。第 1 位展示全站唯一重点主推品牌边缘节点 EdgeNova，第 2–12 位按品牌资料完整度与项目收录顺序呈现。',
+    '在没有统一多时段晚高峰实测样本的前提下，本站绝不编造虚构的延迟或带宽评分，所有展示均基于公开品牌档案与官方入口核验。',
+  ]}
+  criteriaList={[
+    '官方注册入口可访问性与 HTTPS 状态（12/12 已核实 HTTP 200）。',
+    '套餐价格梯度清晰度（月付、年付、一次性不限时覆盖情况）。',
+    '倍率（1x）与同时在线设备规则透明度。',
+    '第三方通用客户端（Clash Verge Rev / Shadowrocket 等）兼容情况。',
+  ]}
+  rows={rows}
+  metricColumnLabel="入门月付门槛"
+  faqs={[
+    { q: '综合推荐榜的顺位代表速度排名吗？', a: '不代表。第 1 位边缘节点是本站明确的商业重点主推，其余 11 家按档案收录顺序呈现，具体本地表现需以月付实测为准。' },
+    { q: '为什么后 5 家写着待核实？', a: '因为云界线、环球梯、闪电鼠、榴莲云、神行加速暂缺历史套餐快照，本站坚持不编造任何参数。' },
+  ]}
+  relatedArticles={[
+    { title: '2026–2027机场推荐榜单怎么看：品牌入选依据与选购参考', href: '/articles/01-how-to-read-ranking/' },
+    { title: '机场排行榜里的主推、入选与资料收录有什么区别', href: '/articles/02-ranking-tiers-explained/' },
+  ]}
+/>

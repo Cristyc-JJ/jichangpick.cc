@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { CLIENTS } from '../../data/clients';
+---
+
+<BaseLayout
+  title="客户端指南｜Clash Verge Rev、Shadowrocket、v2rayN 官方渠道与教程｜机场精选"
+  description="覆盖 Windows、macOS、iOS、Android、Linux 与 OpenWrt 的代理客户端百科：核验官方 GitHub 与 App Store 渠道，提供订阅导入与防骗指南。"
+>
+  <PageHeader
+    title="代理客户端全平台指南与官方渠道"
+    subtitle="严格区分通用开源客户端、底层代理内核与机场专属软件，仅提供核验后的官方开源仓库或 App Store 入口。"
+    badge="客户端中心"
+    breadcrumbs={[{ label: '客户端指南' }]}
+  />
+
+  <div class="clients-grid">
+    {CLIENTS.map((c) => (
+      <article class="client-box ink-card">
+        <div class="cb-head">
+          <h2><a href={`/clients/${c.slug}/`}>{c.name}</a></h2>
+          <span class="ink-badge">{c.kind}</span>
+        </div>
+        <p class="cb-meta">平台：{c.platforms.join(' / ')} · 内核：{c.core}</p>
+        <p class="cb-desc">{c.summary}</p>
+        <div class="cb-foot">
+          <a href={`/clients/${c.slug}/`} class="btn btn-paper btn-sm">查看安装教程 →</a>
+          <a href={c.officialRepo} target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm">官方仓库/商店</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .clients-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 680px) { .clients-grid { grid-template-columns: repeat(2, 1fr); } }
+  .client-box { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .cb-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .cb-head h2 { font-size: 1.15rem; margin: 0; }
+  .cb-meta { margin: 0; font-size: 0.82rem; color: var(--qingdai-dark); font-weight: 600; }
+  .cb-desc { margin: 0; font-size: 0.88rem; color: var(--ink-muted); flex: 1; }
+  .cb-foot { display: flex; gap: 8px; }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.84rem; }
+</style>

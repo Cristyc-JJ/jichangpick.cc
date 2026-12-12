@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="机场风险预警与故障排查｜如何区分维护与跑路、订阅安全守则｜机场精选"
+  description="机场风险预警与排障手册：提供订阅更新失败、节点超时排查顺序、官网打不开核验方法以及订阅链接防泄露安全守则。"
+>
+  <PageHeader
+    title="风险预警与故障排查中心"
+    subtitle="不将单一用户节点超时定性为跑路，按“本地网络 → 客户端配置 → 官方公告”顺序冷静排障。"
+    badge="风险与排障"
+    breadcrumbs={[{ label: '风险预警' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2>一、节点全部超时 / 订阅更新失败的标准排查顺序</h2>
+    <ol>
+      <li><strong>核对系统时间</strong>：电脑或手机系统时间误差超过 90 秒会导致 TLS/VMess 握手直接失败。</li>
+      <li><strong>关闭代理再更新订阅</strong>：在 Clash / Shadowrocket 更新订阅前，先关闭当前已开启的全局代理。</li>
+      <li><strong>检查流量与套餐有效期</strong>：登录机场官方控制台确认月度流量是否耗尽或已到期。</li>
+      <li><strong>排查域名变更</strong>：部分机场会定期更换面板或订阅域名，请以官方最新公告为准。</li>
+    </ol>
+
+    <h2>二、订阅链接与账号安全红线</h2>
+    <ul>
+      <li>绝不在陌生网页“在线订阅转换”粘贴你的完整机场订阅链接，防止流量被盗刷。</li>
+      <li>绝不在 Telegram 群或论坛公开截图暴露订阅 URL、节点域名或账户密码。</li>
+      <li>大额资金风险控制：优先选择月付，切勿一次性充值大额余额。</li>
+    </ul>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.26rem; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+</style>

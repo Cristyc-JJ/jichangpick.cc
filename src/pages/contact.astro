@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE_CONFIG } from '../data/site';
+
+const hasTelegram = Boolean(SITE_CONFIG.telegramGroupUrl && SITE_CONFIG.telegramGroupUrl.startsWith('https://'));
+---
+
+<BaseLayout
+  title="联系我们｜机场精选 JiChang Pick"
+  description="对机场精选的评测、套餐资料或客户端教程有疑问？查看本站联系说明与信息反馈规范。"
+>
+  <PageHeader
+    title="联系我们"
+    subtitle="对本站的评测、套餐资料或客户端教程有疑问？欢迎了解本站反馈渠道与隐私安全提示。"
+    badge="服务入口"
+    breadcrumbs={[{ label: '联系我们' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <p>
+      对本站的评测、套餐资料或客户端教程有疑问？欢迎通过本站授权社群提问，也可以反馈文章错误或失效链接。
+    </p>
+
+    {hasTelegram ? (
+      <div class="tg-box">
+        <a
+          href={SITE_CONFIG.telegramGroupUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-seal"
+        >
+          加入 Telegram 群提问
+        </a>
+        <p class="tg-hint">将在 Telegram 打开</p>
+      </div>
+    ) : (
+      <div class="tg-pending">
+        <strong>Telegram 群链接暂未开放</strong>
+        <p>本站尚未配置公开 Telegram 群邀请链接，遵循“未确认不生成虚假外链”原则，暂不显示进群按钮。</p>
+      </div>
+    )}
+
+    <h2>提问与反馈须知</h2>
+    <p>
+      提问时可以附上文章链接、设备系统、客户端版本和报错信息。<strong>请先遮盖账号信息，不要发送密码、验证码或订阅链接。</strong> 代理服务商的订单、退款和账号问题，请联系对应服务商官方客服。
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .tg-box { margin: 18px 0; }
+  .tg-hint { margin: 6px 0 0; font-size: 0.82rem; color: var(--ink-muted); }
+  .tg-pending {
+    margin: 18px 0;
+    padding: 16px 18px;
+    border-radius: var(--radius-sm);
+    background: rgba(139, 131, 120, 0.1);
+    border: 1px dashed var(--border-ink-strong);
+  }
+  .tg-pending p { margin: 6px 0 0; font-size: 0.88rem; color: var(--ink-muted); }
+  .prose-card h2 { font-size: 1.18rem; margin: 20px 0 8px; }
+</style>

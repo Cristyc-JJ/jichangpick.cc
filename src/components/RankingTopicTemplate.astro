@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from './PageHeader.astro';
+import { AIRPORTS, type AirportBrand } from '../data/airports';
+import { SITE_CONFIG } from '../data/site';
+
+export interface RankingRow {
+  brand: AirportBrand;
+  highlightMetric: string;
+  criteriaNote: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  subtitle: string;
+  badge: string;
+  breadcrumbLabel: string;
+  canonicalPath: string;
+  introParagraphs: string[];
+  criteriaList: string[];
+  rows: RankingRow[];
+  metricColumnLabel: string;
+  faqs: { q: string; a: string }[];
+  relatedArticles: { title: string; href: string }[];
+}
+
+const {
+  title,
+  description,
+  h1,
+  subtitle,
+  badge,
+  breadcrumbLabel,
+  canonicalPath,
+  introParagraphs,
+  criteriaList,
+  rows,
+  metricColumnLabel,
+  faqs,
+  relatedArticles,
+} = Astro.props;
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: h1,
+    itemListElement: rows.map((r, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${r.brand.name} ${r.brand.englishName}`,
+      url: `${SITE_CONFIG.siteUrl}/brands/${r.brand.slug}/`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE_CONFIG.siteUrl },
+      { '@type': 'ListItem', position: 2, name: '机场排行榜', item: `${SITE_CONFIG.siteUrl}/rankings/` },
+      ...(canonicalPath !== '/rankings/'
+        ? [{ '@type': 'ListItem', position: 3, name: breadcrumbLabel, item: `${SITE_CONFIG.siteUrl}${canonicalPath}` }]
+        : []),
+    ],
+  },
+];
+
+if (faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+
+const allRankingsNav = [
+  { label: '综合推荐榜', href: '/rankings/' },
+  { label: '稳定机场专题', href: '/rankings/stable-airports/' },
+  { label: '高性价比榜', href: '/rankings/value-airports/' },
+  { label: '月付机场榜', href: '/rankings/monthly-airports/' },
+  { label: '年付比较榜', href: '/rankings/annual-airports/' },
+  { label: 'IPLC/IEPL专线', href: '/rankings/iplc-iepl/' },
+  { label: '大流量套餐榜', href: '/rankings/high-traffic-airports/' },
+  { label: '新手机场榜', href: '/rankings/beginner-airports/' },
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <PageHeader
+    title={h1}
+    subtitle={subtitle}
+    badge={badge}
+    breadcrumbs={
+      canonicalPath === '/rankings/'
+        ? [{ label: '机场排行榜' }]
+        : [{ label: '机场排行榜', href: '/rankings/' }, { label: breadcrumbLabel }]
+    }
+    updatedAt={SITE_CONFIG.updatedAt}
+  />
+
+  <!-- 8 大排行榜快速切换 -->
+  <nav class="rank-tabs ink-card" aria-label="排行榜专题切换">
+    {allRankingsNav.map((tab) => (
+      <a href={tab.href} class={canonicalPath === tab.href ? 'is-active' : ''}>{tab.label}</a>
+    ))}
+  </nav>
+
+  <!-- 专题介绍与评选维度 -->
+  <section class="intro-box ink-card">
+    <h2>专题说明与评选维度</h2>
+    {introParagraphs.map((p) => <p>{p}</p>)}
+    <ul class="criteria-ul">
+      {criteriaList.map((c) => <li>{c}</li>)}
+    </ul>
+  </section>
+
+  <!-- 品牌对照表 -->
+  <section class="table-section">
+    <div class="section-head">
+      <h2>品牌对照与条件筛选表</h2>
+      <p>资料核验日期：{SITE_CONFIG.updatedAt} · 严禁伪造未实测的速度与延迟数值</p>
+    </div>
+    <div class="table-scroll">
+      <table class="ink-table">
+        <thead>
+          <tr>
+            <th>顺位</th>
+            <th>品牌 Logo & 名称</th>
+            <th>收录层级</th>
+            <th>{metricColumnLabel}</th>
+            <th>核验备注</th>
+            <th>操作入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, idx) => (
+            <tr class={r.brand.tier === 'primary' ? 'is-primary-row' : ''}>
+              <td class="mono"><strong>#{String(idx + 1).padStart(2, '0')}</strong></td>
+              <td>
+                <div class="tb-brand">
+                  <img src={r.brand.logo} alt={`${r.brand.name} Logo`} width="48" height="48" class="tb-logo" loading="lazy" />
+                  <div>
+                    <a href={`/brands/${r.brand.slug}/`}><strong>{r.brand.name}</strong></a>
+                    <div class="mono" style="font-size:0.76rem; color:var(--ink-muted);">{r.brand.englishName}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                {r.brand.tier === 'primary' ? (
+                  <span class="seal-badge">重点主推</span>
+                ) : r.brand.dataStatus === 'verified_archive' ? (
+                  <span class="ink-badge ink-badge--bamboo">资料收录</span>
+                ) : (
+                  <span class="ink-badge ink-badge--pending">待核实</span>
+                )}
+              </td>
+              <td class="mono">{r.highlightMetric}</td>
+              <td>{r.criteriaNote}</td>
+              <td>
+                <div class="tb-actions">
+                  <a href={`/brands/${r.brand.slug}/`}>档案</a>
+                  <span>·</span>
+                  <a href={r.brand.registrationUrl} target="_blank" rel="noopener">官网</a>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  {faqs.length > 0 && (
+    <section class="rank-faq">
+      <div class="section-head">
+        <h2>本榜单常见问题 FAQ</h2>
+      </div>
+      <div class="faq-stack">
+        {faqs.map((f, i) => (
+          <details class="faq-item ink-card" open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- 相关选购文章 -->
+  {relatedArticles.length > 0 && (
+    <section class="rank-related ink-card">
+      <h2>相关选购与核验文章</h2>
+      <ul>
+        {relatedArticles.map((art) => (
+          <li><a href={art.href}>{art.title} →</a></li>
+        ))}
+        <li><a href="/brands/">浏览全部 {AIRPORTS.length} 家机场品牌档案 →</a></li>
+      </ul>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .rank-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; margin-bottom: 18px; }
+  .rank-tabs a {
+    padding: 6px 12px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600;
+    background: var(--xuan-elevated); border: 1px solid var(--border-ink); color: var(--ink-black);
+  }
+  .rank-tabs a.is-active { background: var(--seal-red); color: var(--xuan-paper); border-color: var(--seal-red); }
+  .intro-box { padding: 18px 20px; margin-bottom: 22px; }
+  .intro-box h2 { font-size: 1.18rem; margin: 0 0 8px; }
+  .intro-box p { margin: 0 0 10px; font-size: 0.92rem; color: var(--ink-muted); }
+  .criteria-ul { margin: 0; padding-left: 18px; font-size: 0.9rem; }
+  .criteria-ul li { margin-bottom: 4px; }
+  .table-section { margin-bottom: 26px; }
+  .is-primary-row { background: rgba(180, 71, 53, 0.04); }
+  .tb-brand { display: flex; align-items: center; gap: 10px; }
+  .tb-logo { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
+  .tb-actions { display: flex; gap: 6px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+  .rank-faq { margin-bottom: 24px; }
+  .faq-stack { display: flex; flex-direction: column; gap: 8px; }
+  .faq-item { padding: 12px 16px; }
+  .faq-item summary { font-weight: 700; cursor: pointer; }
+  .faq-item p { margin: 8px 0 0; font-size: 0.9rem; color: var(--ink-muted); }
+  .rank-related { padding: 16px 20px; }
+  .rank-related h2 { font-size: 1.1rem; margin: 0 0 8px; }
+  .rank-related ul { margin: 0; padding-left: 18px; font-size: 0.9rem; }
+  .rank-related li { margin-bottom: 5px; }
+</style>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { PRIMARY_BRAND, VERIFIED_BRANDS } from '../data/brands';
+---
+
+<BaseLayout
+  title="稳定机场推荐 2026｜晚高峰连接质量、专线冗余与长期使用指南｜机场精选"
+  description="2026 稳定机场推荐专题：解析决定机场晚高峰稳定性的三大核心维度（入口冗余、跨境专线、节点调度），并附主推边缘节点与已核验品牌对照。"
+>
+  <PageHeader
+    title="稳定机场推荐 2026：如何科学评估长期稳定性？"
+    subtitle="不轻信单次非高峰跑分，从入口多线冗余、晚高峰抗丢包与协议生态三个维度筛选稳定方案。"
+    badge="稳定专题"
+    breadcrumbs={[{ label: '机场推荐', href: '/airport-recommend/' }, { label: '稳定机场推荐' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2>一、决定机场晚高峰稳定性的核心要素</h2>
+    <p>
+      每天 20:00–23:00 的晚高峰是检验机场可用性的试金石。真正影响稳定性的往往不是峰值带宽数字，而是<strong>本地宽带到国内入口的互联质量</strong>、<strong>跨境段是否具备专线（IPLC/IEPL）或优质 BGP 冗余</strong>，以及<strong>单节点在线人数负载控制</strong>。
+    </p>
+
+    <h2>二、主推稳定方案与已核验品牌参考</h2>
+    <p>
+      在当前收录的品牌中，全站重点主推 <strong><a href={`/brands/${PRIMARY_BRAND.slug}/`}>{PRIMARY_BRAND.name}</a></strong>（标注 IPLC 专线架构、晚高峰不降速宣传、1 倍率与不限设备数），建议先以 ¥15/50GB 体验小包或 ¥22/120GB 标准月付在自家宽带实测后再做长期续费。
+    </p>
+    <ul>
+      {VERIFIED_BRANDS.map((b) => (
+        <li>
+          <strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong>：{b.lineSummary}（月付 ¥{b.minMonthlyPrice} 起）。
+        </li>
+      ))}
+    </ul>
+
+    <h2>三、提升日常稳定性的客户端习惯</h2>
+    <p>
+      建议在 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a> 或 <a href="/clients/shadowrocket/">Shadowrocket</a> 中配置自动测速（URL-Test）策略组，并保留一份永久不限时流量包作为主备切换，避免单一机场临时维护影响工作。
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.28rem; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+</style>

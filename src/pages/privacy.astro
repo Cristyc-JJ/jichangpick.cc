@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="隐私政策｜机场精选 JiChang Pick"
+  description="机场精选（jichangpick.cc）隐私政策：说明静态站点数据收集边界、无用户账号/订单后端及订阅链接安全原则。"
+>
+  <PageHeader
+    title="隐私政策"
+    subtitle="本站为纯静态内容门户，不设立会员注册、在线支付或敏感订阅存储后端。"
+    badge="站点政策"
+    breadcrumbs={[{ label: '隐私政策' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2>一、信息收集与 Cookie 说明</h2>
+    <p>
+      机场精选（jichangpick.cc）目前为纯静态生成的机场推荐与品牌资料站点。本站不提供用户登录、不收集手机号、不收集支付信息，也不内置真实订单动态弹窗。
+    </p>
+    <h2>二、站内搜索与本地状态</h2>
+    <p>
+      站内搜索（<code>/search/</code>）完全在您的浏览器本地静态索引中完成，不会将您的检索关键词上传至第三方分析接口。
+    </p>
+    <h2>三、外部官方链接说明</h2>
+    <p>
+      当您点击品牌档案中的“官方注册入口”或客户端“官方仓库/商店”链接离开本站时，您的浏览与注册行为将受目标服务商或开源平台各自的隐私政策约束。请勿在任何公开渠道分享个人订阅链接。
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.24rem; margin: 20px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+</style>

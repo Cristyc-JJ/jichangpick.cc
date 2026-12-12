@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { VERIFIED_BRANDS } from '../data/brands';
+---
+
+<BaseLayout
+  title="机场横向对比｜边缘节点、极连云、光年梯等价格与线路同口径对照｜机场精选"
+  description="同口径横向对比 7 家已核验机场品牌的入门月付、轻量年付、每 GB 成本、线路宣传口径、协议与注意事项。"
+>
+  <PageHeader
+    title="机场品牌横向对比表"
+    subtitle="采用统一币种（CNY）、统一周期与明确流量分母进行比较；未核验品牌不参与无依据对比。"
+    badge="同口径对照"
+    breadcrumbs={[{ label: '机场对比' }]}
+  />
+
+  <div class="table-scroll">
+    <table class="ink-table">
+      <thead>
+        <tr>
+          <th>品牌</th>
+          <th>入门月付</th>
+          <th>月付每 GB 成本</th>
+          <th>轻量年付</th>
+          <th>线路资料口径</th>
+          <th>核验注意点</th>
+        </tr>
+      </thead>
+      <tbody>
+        {VERIFIED_BRANDS.map((b) => {
+          const perGb =
+            b.minMonthlyPrice && b.minMonthlyQuotaGb
+              ? `¥${(b.minMonthlyPrice / b.minMonthlyQuotaGb).toFixed(3)}`
+              : '—';
+          return (
+            <tr>
+              <td>
+                <strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong>
+                {b.tier === 'primary' && <div style="margin-top:4px;"><span class="seal-badge">主推</span></div>}
+              </td>
+              <td class="mono">¥{b.minMonthlyPrice} / {b.minMonthlyQuotaGb}GB</td>
+              <td class="mono">{perGb}/GB</td>
+              <td class="mono">¥{b.minAnnualPrice} / {b.minAnnualQuotaGb}GB月</td>
+              <td>{b.lineSummary}</td>
+              <td>{b.caveats[0]}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <section class="ink-card method-box">
+    <h2>对比口径说明</h2>
+    <ul>
+      <li><strong>月付每 GB 成本</strong> = 入门月付价格 ÷ 对应每月标称流量（均按 1 倍率计算）。</li>
+      <li><strong>线路口径</strong>：均来自品牌公开资料或历史档案整理，不代表本站独立晚高峰实测结果。</li>
+      <li><strong>价格倒挂提醒</strong>：部分品牌长周期套餐存在比两次短周期更贵的情况，购买前请务必逐项核对。</li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .method-box {
+    margin-top: 24px;
+    padding: 20px 24px;
+  }
+  .method-box h2 {
+    font-size: 1.15rem;
+    margin: 0 0 10px;
+  }
+  .method-box ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink-muted);
+  }
+</style>

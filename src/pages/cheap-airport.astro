@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { VERIFIED_BRANDS } from '../data/brands';
+
+const under20Monthly = VERIFIED_BRANDS.filter((b) => (b.minMonthlyPrice ?? 999) <= 20);
+const under100Annual = VERIFIED_BRANDS.filter((b) => (b.minAnnualPrice ?? 999) <= 100);
+---
+
+<BaseLayout
+  title="便宜机场推荐｜15–20元低预算月付与百元内轻量年付整理｜机场精选"
+  description="便宜机场推荐：筛选 15 元起月付体验小包与 89–98 元百元以内轻量年付方案，同时提示低价套餐的流量上限与无退款注意事项。"
+>
+  <PageHeader
+    title="便宜机场推荐：低预算月付与百元内年付整理"
+    subtitle="整理 15–20 元入门月付与百元以内轻量年付方案，帮你用可控成本满足轻度查资料与 AI 对话需求。"
+    badge="低预算专题"
+    breadcrumbs={[{ label: '机场推荐', href: '/airport-recommend/' }, { label: '便宜机场推荐' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2>一、¥15–¥20 入门月付品牌清单</h2>
+    <ul>
+      {under20Monthly.map((b) => (
+        <li>
+          <strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong>：月付 ¥{b.minMonthlyPrice} 起（含 {b.minMonthlyQuotaGb}GB/月）
+          {b.tier === 'primary' && <span class="seal-badge" style="margin-left:6px;">主推</span>}
+        </li>
+      ))}
+    </ul>
+
+    <h2>二、百元以内轻量年付方案（¥89–¥98/年）</h2>
+    <ul>
+      {under100Annual.map((b) => (
+        <li>
+          <strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong>：年付 ¥{b.minAnnualPrice}（每月 {b.minAnnualQuotaGb}GB，折合约 ¥{(b.minAnnualPrice! / 12).toFixed(2)}/月）
+        </li>
+      ))}
+    </ul>
+
+    <h2>三、选择低价机场的避坑提醒</h2>
+    <p>
+      低价体验小包通常存在以下限制：1. 不参与全场优惠码（如边缘节点 xk808 明确标注体验小包不参加）；2. 部分品牌标注“开通后不退款”；3. 轻量年付每月仅 45–70GB，不适合高频观看 4K 视频。建议按实际用量理性选择。
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.28rem; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+</style>

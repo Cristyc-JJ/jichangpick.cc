@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="VPN 与机场有什么区别？2026 协议、分流与使用场景完整对照｜机场精选"
+  description="深度辨析传统 VPN 与代理机场在协议架构、规则分流、客户端生态、设备计费与适用场景上的核心差异，帮你选对工具。"
+>
+  <PageHeader
+    title="VPN 与机场有什么区别？新手必看架构对照"
+    subtitle="厘清“传统 VPN 全局隧道”与“机场规则分流代理”的底层差异，避免搜索意图混淆。"
+    badge="概念辨析"
+    breadcrumbs={[{ label: '线路百科', href: '/network/' }, { label: 'VPN 与机场区别' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2>一、核心差异对照表</h2>
+    <div class="table-scroll">
+      <table class="ink-table">
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>代理机场（Airport / Proxy）</th>
+            <th>传统商业 VPN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>核心协议</strong></td>
+            <td>Shadowsocks、VLESS、VMess、Trojan、Hysteria 2</td>
+            <td>WireGuard、OpenVPN、IPSec/IKEv2</td>
+          </tr>
+          <tr>
+            <td><strong>分流能力</strong></td>
+            <td>天然支持规则分流（国内直连、海外走代理）</td>
+            <td>多为全局加密隧道，部分支持简单 Split Tunneling</td>
+          </tr>
+          <tr>
+            <td><strong>客户端生态</strong></td>
+            <td>Clash Verge Rev、Shadowrocket、v2rayN 等跨平台开源生态</td>
+            <td>各家品牌独立专属 App</td>
+          </tr>
+          <tr>
+            <td><strong>常见计费</strong></td>
+            <td>按月/年流量额度或一次性不限时流量包</td>
+            <td>按月/年不限流量订阅，通常限制同时在线设备数</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>二、各自适合什么场景？</h2>
+    <p>
+      如果你主要在日常办公、开发文档检索、AI 工具（ChatGPT/Claude）与流媒体场景中使用，且希望访问国内网站与微信/网盘时不掉速，<strong>规则分流型机场 + 开源客户端</strong>通常是更轻快的选择；若你需要整机二层/三层加密隧道或企业内网远程接入，则更适合标准 VPN 协议。
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.28rem; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+</style>

@@ -1,0 +1,122 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { SITE_CONFIG } from '../../data/site';
+
+const articles = (await getCollection('articles')).sort((a, b) => a.id.localeCompare(b.id));
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '机场精选深度选购文章专题',
+    url: `${SITE_CONFIG.siteUrl}/articles/`,
+  },
+];
+---
+
+<BaseLayout
+  title="机场选购与排行榜解读文章｜20篇深度消费决策指南 - 机场精选"
+  description="机场精选原创深度文章库：聚焦机场推荐排行榜解读、每GB流量成本核算、月付年付对比、官方入口核验与多设备选购决策。"
+  schemas={schemas}
+>
+  <PageHeader
+    title="机场选购与排行榜解读文章库"
+    subtitle="聚焦机场推荐榜单解读、套餐成本核算、品牌资料核验与真实选购记录，拒绝空泛套话。"
+    badge={`共 ${articles.length} 篇深度文章`}
+    breadcrumbs={[{ label: '选购文章' }]}
+    coverImg="/images/articles/recommend-overview.webp"
+    coverAlt="机场选购与排行榜解读文章库配图"
+  />
+
+  <div class="articles-grid">
+    {articles.map((art) => (
+      <article class="article-card ink-card">
+        <a href={`/articles/${art.id}/`} class="ac-thumb-link">
+          <img
+            src={art.data.cover}
+            alt={art.data.coverAlt}
+            width="1200"
+            height="675"
+            loading="lazy"
+            class="ac-thumb"
+          />
+        </a>
+        <div class="ac-body">
+          <div class="ac-meta">
+            <span class="ink-badge">{art.data.category}</span>
+            <span class="mono ac-date">{art.data.updatedDate}</span>
+          </div>
+          <h2>
+            <a href={`/articles/${art.id}/`}>{art.data.title}</a>
+          </h2>
+          <p class="ac-desc">{art.data.answerFirst}</p>
+          <a href={`/articles/${art.id}/`} class="ac-more">阅读全文 →</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .articles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 680px) {
+    .articles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .article-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .ac-thumb-link {
+    display: block;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-ink);
+  }
+  .ac-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .ac-body {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .ac-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ac-date {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+  .ac-body h2 {
+    font-size: 1.08rem;
+    margin: 0;
+    line-height: 1.4;
+  }
+  .ac-desc {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+  .ac-more {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--seal-red);
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="线路与协议百科｜IPLC、IEPL、BGP、VLESS 与流量倍率图解｜机场精选"
+  description="系统科普机场常用线路（IPLC/IEPL/BGP/直连）、主流代理协议（VLESS/Trojan/Shadowsocks/Hysteria2）与节点流量倍率计算方法。"
+>
+  <PageHeader
+    title="线路与代理协议技术百科"
+    subtitle="厘清传输线路、代理协议、底层内核与流量倍率之间的关系，不被营销名词误导。"
+    badge="技术百科"
+    breadcrumbs={[{ label: '线路百科' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2 id="iplc">一、IPLC / IEPL 专线 vs 中转 vs 直连（原理示意）</h2>
+    <svg class="diagram-svg" viewBox="0 0 680 150" fill="none" aria-label="公网直连与内网专线路径原理示意">
+      <rect width="680" height="150" rx="10" fill="#F4EFE4" stroke="#C9D4D7"/>
+      <text x="20" y="24" font-family="serif" font-size="12" fill="#516A72" font-weight="bold">原理示意：本地设备 → 入口节点 → 传输链路 → 境外落地</text>
+      <rect x="20" y="48" width="110" height="36" rx="6" fill="#FCF9F2" stroke="#1F1B18"/>
+      <text x="75" y="70" font-size="12" fill="#1F1B18" text-anchor="middle">本地客户端</text>
+      <path d="M130 66 L190 66" stroke="#516A72" stroke-width="2"/>
+      <rect x="190" y="48" width="120" height="36" rx="6" fill="#DCE7E2" stroke="#516A72"/>
+      <text x="250" y="70" font-size="12" fill="#1F1B18" text-anchor="middle">国内入口/BGP</text>
+      <path d="M310 66 L410 66" stroke="#B44735" stroke-width="2.5" stroke-dasharray="6 3"/>
+      <text x="360" y="56" font-size="11" fill="#B44735" text-anchor="middle">IPLC / IEPL</text>
+      <rect x="410" y="48" width="115" height="36" rx="6" fill="#FCF9F2" stroke="#1F1B18"/>
+      <text x="467" y="70" font-size="12" fill="#1F1B18" text-anchor="middle">境外落地节点</text>
+      <path d="M525 66 L575 66" stroke="#6E8B74" stroke-width="2"/>
+      <rect x="575" y="48" width="85" height="36" rx="6" fill="#FCF9F2" stroke="#6E8B74"/>
+      <text x="617" y="70" font-size="12" fill="#1F1B18" text-anchor="middle">目标服务</text>
+      <text x="20" y="122" font-size="11" fill="#5F584F">注：本图为通用网络传输原理示意，不代表任何特定品牌的实时物理拓扑。</text>
+    </svg>
+
+    <h2 id="bgp">二、BGP 多线与三网优化</h2>
+    <p>
+      国内三大运营商（电信、联通、移动）跨网互联存在带宽瓶颈。BGP 多线入口通过广播多运营商路由，让不同宽带用户都能就近高速接入国内中转服务器，再通过专线或优质国际线路转发至海外。
+    </p>
+
+    <h2 id="protocols">三、主流代理协议对比（Shadowsocks / VLESS / Trojan / Hysteria 2）</h2>
+    <ul>
+      <li><strong>Shadowsocks (SS / SS2022)</strong>：轻量高效、硬件开销极低，在专线中转架构下依然非常常见。</li>
+      <li><strong>VLESS (+ Reality)</strong>：Xray/sing-box 生态主力协议，去掉冗余加密开销，抗探测能力较强。</li>
+      <li><strong>Trojan</strong>：伪装为标准 HTTPS 流量，兼容性好。</li>
+      <li><strong>Hysteria 2</strong>：基于 QUIC/UDP 拥塞控制，在丢包较高的公网环境下吞吐表现突出，但部分校园网/企业网可能对 UDP 限速。</li>
+    </ul>
+
+    <h2 id="multiplier">四、节点倍率与流量计算</h2>
+    <p>
+      节点名称中常见的 <code>1x</code> 代表按实际消耗 1:1 扣费；<code>0.5x</code> 代表用 1GB 只扣 0.5GB；<code>2x</code> 或 <code>3x</code> 多见于高成本独享/流媒体解锁节点。本站在 <a href="/airport-prices/">套餐价格账本</a> 中均明确标注各品牌标称倍率。
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.26rem; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+  .diagram-svg { width: 100%; height: auto; margin: 12px 0 18px; }
+</style>

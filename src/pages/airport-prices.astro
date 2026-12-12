@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { VERIFIED_BRANDS, PENDING_BRANDS } from '../data/brands';
+---
+
+<BaseLayout
+  title="机场套餐价格总览｜月付、年付、一次性流量包静态账本｜机场精选"
+  description="按月付 → 年付 → 一次性固定顺序整理各品牌机场真实套餐价格、流量额度与折合单价，保留季付/半年付说明，不自动改价。"
+>
+  <PageHeader
+    title="机场套餐价格总览账本"
+    subtitle="严格按照“月付 → 年付 → 一次性付费”固定顺序静态展示已核验品牌报价，方便同口径核算每 GB 成本。"
+    badge="静态价格账本"
+    breadcrumbs={[{ label: '套餐价格' }]}
+    coverImg="/images/ink/airport-price.webp"
+    coverAlt="机场套餐价格总览账本配图"
+  />
+
+  {VERIFIED_BRANDS.map((b) => {
+    const cycleOrder = ['月付', '年付', '一次性付费', '季付', '半年付'];
+    const plans = [...b.plans].sort((a, c) => cycleOrder.indexOf(a.cycle) - cycleOrder.indexOf(c.cycle));
+    return (
+      <section class="price-block">
+        <div class="section-head">
+          <h2>
+            <a href={`/brands/${b.slug}/`}>{b.name}（{b.englishName}）</a>
+            {b.tier === 'primary' && <span class="seal-badge" style="margin-left:8px;">主推</span>}
+          </h2>
+          <a href={b.officialUrl} target="_blank" rel="noopener" class="btn btn-seal btn-sm">官方入口 →</a>
+        </div>
+        <div class="table-scroll">
+          <table class="ink-table">
+            <thead>
+              <tr>
+                <th>套餐名称</th>
+                <th>周期</th>
+                <th>价格</th>
+                <th>流量额度</th>
+                <th>备注</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plans.map((p) => (
+                <tr>
+                  <td><strong>{p.name}</strong></td>
+                  <td><span class="ink-badge">{p.cycle}</span></td>
+                  <td class="mono">¥{p.priceCny}</td>
+                  <td class="mono">{p.quotaText}</td>
+                  <td>{p.note || '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="ink-card pending-note">
+    <h2>待核验品牌价格说明（{PENDING_BRANDS.length} 家）</h2>
+    <p>
+      {PENDING_BRANDS.map((b) => b.name).join('、')} 暂未在原始品牌档案中收录历史套餐报价，请通过各自品牌档案页中的官方入口核对实时定价。
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .price-block {
+    margin-bottom: 30px;
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 0.84rem;
+  }
+  .pending-note {
+    padding: 20px;
+    border-left: 4px solid var(--qingdai);
+  }
+  .pending-note h2 {
+    font-size: 1.15rem;
+    margin: 0 0 8px;
+  }
+  .pending-note p {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+</style>

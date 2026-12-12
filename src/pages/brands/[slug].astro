@@ -1,0 +1,609 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { AIRPORTS, type AirportBrand } from '../../data/airports';
+import { SITE_CONFIG } from '../../data/site';
+
+export function getStaticPaths() {
+  const paths: Array<{ params: { slug: string }; props: { airport: AirportBrand; isLegacyAlias: boolean } }> = [];
+  for (const airport of AIRPORTS) {
+    paths.push({
+      params: { slug: airport.slug },
+      props: { airport, isLegacyAlias: false },
+    });
+    if (airport.legacySlugs) {
+      for (const legacySlug of airport.legacySlugs) {
+        paths.push({
+          params: { slug: legacySlug },
+          props: { airport, isLegacyAlias: true },
+        });
+      }
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  airport: AirportBrand;
+  isLegacyAlias: boolean;
+}
+
+const { airport, isLegacyAlias } = Astro.props;
+
+const cycleOrder = ['月付', '季付', '半年付', '年付', '一次性付费'];
+const sortedPlans = [...airport.plans].sort(
+  (a, b) => cycleOrder.indexOf(a.cycle) - cycleOrder.indexOf(b.cycle)
+);
+
+const monthlyPlans = sortedPlans.filter((p) => p.cycle === '月付');
+const annualPlans = sortedPlans.filter((p) => p.cycle === '年付');
+const oneTimePlans = sortedPlans.filter((p) => p.cycle === '一次性付费');
+
+const canonicalUrl = `${SITE_CONFIG.siteUrl}/brands/${airport.slug}/`;
+const pageTitle = isLegacyAlias
+  ? `${airport.name}（${airport.englishName}）品牌档案归档重定向页｜机场精选`
+  : `${airport.name}怎么样？${airport.name}套餐价格、线路资料与官方入口｜机场精选`;
+const pageDescription = isLegacyAlias
+  ? `${airport.name}（${airport.englishName}）旧版路径归档页，规范档案已统一收录于 /brands/${airport.slug}/。`
+  : `${airport.name}（${airport.englishName}）品牌档案：${airport.shortDescription}`;
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${airport.name}（${airport.englishName}）品牌档案、套餐价格与线路资料分析`,
+    dateModified: airport.lastVerified,
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.brandName,
+      url: SITE_CONFIG.siteUrl,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE_CONFIG.siteUrl },
+      { '@type': 'ListItem', position: 2, name: '品牌档案', item: `${SITE_CONFIG.siteUrl}/brands/` },
+      { '@type': 'ListItem', position: 3, name: airport.name, item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: airport.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.a,
+      },
+    })),
+  },
+];
+
+const relatedRankings = [
+  { label: '2026–2027机场综合推荐榜', href: '/rankings/' },
+  { label: '高性价比机场排行榜', href: '/rankings/value-airports/' },
+  { label: '月付机场推荐榜', href: '/rankings/monthly-airports/' },
+  { label: '年付机场套餐比较榜', href: '/rankings/annual-airports/' },
+  { label: 'IPLC / IEPL专线机场专题', href: '/rankings/iplc-iepl/' },
+  { label: '12家机场套餐价格对比表', href: '/airport-prices/' },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonicalUrl}
+  noindex={isLegacyAlias}
+  schemas={schemas}
+>
+  <PageHeader
+    title={`${airport.name}（${airport.englishName}）品牌档案与套餐解析`}
+    subtitle={airport.shortDescription}
+    badge={airport.tierLabel}
+    breadcrumbs={[{ label: '品牌档案', href: '/brands/' }, { label: airport.name }]}
+    updatedAt={airport.lastVerified}
+  />
+
+  <!-- 1 & 2 & 3. 品牌 Logo、简介、核心定位与官方入口 -->
+  <section class={`ink-card archive-hero ${airport.tier === 'primary' ? 'is-primary' : ''}`}>
+    <div class="ah-top">
+      <div class="ah-id">
+        <div class="brand-logo-lg">
+          <img
+            src={airport.logo}
+            alt={`${airport.name} ${airport.englishName} 官方品牌 Logo`}
+            width="96"
+            height="96"
+            style="object-fit: contain;"
+          />
+        </div>
+        <div>
+          <h2>{airport.name} · {airport.englishName}</h2>
+          <p class="ah-meta">
+            收录状态：{airport.dataStatus === 'verified_archive' ? '已核验公开套餐档案' : '官方入口已核实 · 部分套餐待核验'} ·
+            运营记录：{airport.foundedYear} · 官网域名：<span class="mono">{airport.officialDomain}</span>
+          </p>
+          <p class="ah-pos"><strong>核心定位：</strong>{airport.positioning}</p>
+        </div>
+      </div>
+      <a href={airport.registrationUrl} target="_blank" rel="noopener nofollow" class="btn btn-seal">
+        前往官方注册入口 →
+      </a>
+    </div>
+
+    <div class="ah-full-desc">
+      <h3>品牌详细介绍</h3>
+      <p>{airport.fullDescription}</p>
+    </div>
+
+    <div class="ah-facts">
+      <div class="fact-item">
+        <span class="fact-k">线路架构</span>
+        <span class="fact-v">{airport.lineArchitecture}</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-k">流量倍率</span>
+        <span class="fact-v">{airport.multiplier}</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-k">同时在线设备</span>
+        <span class="fact-v">{airport.concurrentDevices}</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-k">参考优惠码</span>
+        <span class="fact-v mono">{airport.couponCode ? `${airport.couponCode}（${airport.couponNote}）` : airport.couponNote}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 & 5. 套餐价格完整表格与月付/年付/一次性分类 -->
+  <section class="ink-card section-box">
+    <h2>套餐价格完整表（月付 → 年付 → 一次性）</h2>
+    <div class="cycle-summary-grid">
+      <div class="cycle-box">
+        <span class="label">月付方案</span>
+        <strong>{monthlyPlans.length > 0 ? `${monthlyPlans.length} 档（¥${airport.minMonthlyPrice}/月起）` : '待核验（请以注册页为准）'}</strong>
+      </div>
+      <div class="cycle-box">
+        <span class="label">年付方案</span>
+        <strong>{annualPlans.length > 0 ? `${annualPlans.length} 档（¥${airport.minAnnualPrice}/年起）` : '待核验（请以注册页为准）'}</strong>
+      </div>
+      <div class="cycle-box">
+        <span class="label">一次性流量包</span>
+        <strong>{oneTimePlans.length > 0 ? `${oneTimePlans.length} 档` : '暂未收录 / 待核验'}</strong>
+      </div>
+    </div>
+
+    {sortedPlans.length > 0 ? (
+      <div class="table-wrap">
+        <table class="ink-table">
+          <thead>
+            <tr>
+              <th>套餐名称</th>
+              <th>计费周期</th>
+              <th>参考价格</th>
+              <th>流量额度</th>
+              <th>在线设备</th>
+              <th>补充说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sortedPlans.map((p) => (
+              <tr>
+                <td><strong>{p.name}</strong></td>
+                <td>{p.cycle}</td>
+                <td class="mono">{p.priceLabel}</td>
+                <td class="mono">{p.quota}</td>
+                <td>{p.devices}</td>
+                <td>{p.note || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ) : (
+      <div class="callout">
+        <p>
+          <strong>待核验说明：</strong>该品牌官方注册入口已通过可达性核验，但当前尚未收录可核验的完整套餐价格明细。
+          按照本站客观资料原则，不在档案中估算或补全价格，请通过
+          <a href={airport.registrationUrl} target="_blank" rel="noopener nofollow">官方注册入口</a> 登录后查看实时套餐列表。
+        </p>
+      </div>
+    )}
+  </section>
+
+  <!-- 6-12. 线路架构、地区、协议、客户端、试用与退款规则 -->
+  <section class="ink-card section-box">
+    <h2>线路、节点地区、协议与客户端支持</h2>
+    <div class="detail-grid">
+      <div class="detail-item">
+        <h3>节点地区与数量说明</h3>
+        <p><strong>覆盖地区：</strong>{airport.regions.join('、')}</p>
+        <p><strong>节点数量口径：</strong>{airport.nodeCountNote}</p>
+      </div>
+      <div class="detail-item">
+        <h3>支持协议与传输架构</h3>
+        <p><strong>线路架构：</strong>{airport.lineArchitecture}</p>
+        <p><strong>支持协议：</strong>{airport.protocols.join(' / ')}</p>
+      </div>
+      <div class="detail-item">
+        <h3>系统平台与客户端兼容</h3>
+        <p><strong>支持平台：</strong>{airport.platforms.join('、')}</p>
+        <p><strong>常用客户端：</strong>{airport.clients.join('、')}</p>
+      </div>
+      <div class="detail-item">
+        <h3>AI 工具与流媒体说明</h3>
+        <p>{airport.aiAndStreaming.join('、')}</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 20px;">服务规则（试用、退款、续费与流量重置）</h2>
+    <div class="table-wrap">
+      <table class="ink-table">
+        <tbody>
+          <tr><th>免费试用政策</th><td>{airport.trialPolicy}</td></tr>
+          <tr><th>退款规则</th><td>{airport.refundPolicy}</td></tr>
+          <tr><th>客服支持</th><td>{airport.customerSupport}</td></tr>
+          <tr><th>续费规则</th><td>{airport.renewalPolicy}</td></tr>
+          <tr><th>流量重置周期</th><td>{airport.resetPolicy}</td></tr>
+          <tr><th>购买与设备限制</th><td>{airport.purchaseLimits}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 13 & 14. 优势、限制与购买前核对事项 -->
+  <section class="two-col-grid">
+    <div class="ink-card section-box">
+      <h2>主要特点与适用人群</h2>
+      <p class="sub-note"><strong>适合人群：</strong>{airport.suitableFor}</p>
+      <ul class="bullet-list">
+        {airport.highlights.map((h) => <li>{h}</li>)}
+      </ul>
+    </div>
+    <div class="ink-card section-box">
+      <h2>注意事项与购买前核对清单</h2>
+      <ul class="bullet-list">
+        {airport.caveats.map((c) => <li>{c}</li>)}
+        <li>核对当前注册域名的 HTTPS 证书与邀请码参数是否完整保留。</li>
+        <li>购买前确认自己常用设备（Windows / macOS / iOS / Android）对应的客户端版本支持目标协议。</li>
+        <li>按实际月均流量需求与设备数量选择档位，避免盲目购买超出需求的年付套餐。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 15. 品牌专属 FAQ -->
+  <section class="ink-card section-box">
+    <h2>{airport.name} 常见问题 FAQ</h2>
+    <div class="faq-list">
+      {airport.faqs.map((item) => (
+        <details class="faq-item">
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- 16 & 17. 官方入口与相关机场排行榜 -->
+  <section class="ink-card section-box">
+    <h2>官方注册入口与相关排行榜导航</h2>
+    <div class="cta-banner">
+      <div>
+        <strong>{airport.name}（{airport.englishName}）官方入口</strong>
+        <span class="mono url-preview">{airport.registrationUrl}</span>
+      </div>
+      <a href={airport.registrationUrl} target="_blank" rel="noopener nofollow" class="btn btn-seal">
+        前往官方注册页面 →
+      </a>
+    </div>
+    <div class="related-rankings">
+      {relatedRankings.map((r) => (
+        <a href={r.href} class="btn btn-paper btn-sm">{r.label}</a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 18. 资料核验状态表与信息来源 -->
+  <section class="ink-card section-box">
+    <h2>资料核验口径与来源说明</h2>
+    <p class="sub-note">最后核验日期：<span class="mono">{airport.lastVerified}</span></p>
+    <div class="table-wrap">
+      <table class="ink-table">
+        <thead>
+          <tr>
+            <th>资料维度</th>
+            <th>官方入口</th>
+            <th>套餐价格</th>
+            <th>线路架构</th>
+            <th>支持协议</th>
+            <th>客户端兼容</th>
+            <th>试用与退款</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>核验状态</td>
+            <td>{airport.verificationStatus.officialEntry}</td>
+            <td>{airport.verificationStatus.pricing}</td>
+            <td>{airport.verificationStatus.lineArchitecture}</td>
+            <td>{airport.verificationStatus.protocols}</td>
+            <td>{airport.verificationStatus.clients}</td>
+            <td>{airport.verificationStatus.refundAndTrial}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source-note">
+      资料来源：{airport.sourceUrls.join(' 、 ')}
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .archive-hero {
+    padding: 22px;
+    margin-bottom: 18px;
+  }
+
+  .archive-hero.is-primary {
+    border-left: 4px solid var(--seal-red);
+    background: linear-gradient(90deg, rgba(180, 71, 53, 0.06) 0%, var(--xuan-card) 45%);
+  }
+
+  .ah-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .ah-id {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .brand-logo-lg {
+    width: 96px;
+    height: 96px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-ink);
+    background: #fff;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-logo-lg img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .ah-id h2 {
+    margin: 0 0 4px;
+    font-size: 1.35rem;
+  }
+
+  .ah-meta,
+  .ah-pos {
+    margin: 4px 0 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .ah-full-desc {
+    padding: 14px 16px;
+    background: var(--xuan-soft);
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+  }
+
+  .ah-full-desc h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+
+  .ah-full-desc p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--ink-charcoal);
+  }
+
+  .ah-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+
+  .fact-item {
+    padding: 10px 12px;
+    border: 1px solid var(--border-ink);
+    border-radius: var(--radius-sm);
+    background: var(--xuan-paper);
+  }
+
+  .fact-k {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+  }
+
+  .fact-v {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-black);
+  }
+
+  .section-box {
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+
+  .section-box h2 {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+  }
+
+  .cycle-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .cycle-box {
+    padding: 10px 12px;
+    background: var(--xuan-soft);
+    border-radius: var(--radius-sm);
+  }
+
+  .cycle-box .label {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .cycle-box strong {
+    font-size: 0.9rem;
+    color: var(--ink-black);
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .detail-item {
+    padding: 12px 14px;
+    border: 1px solid var(--border-ink);
+    border-radius: var(--radius-sm);
+    background: var(--xuan-paper);
+  }
+
+  .detail-item h3 {
+    margin: 0 0 6px;
+    font-size: 0.98rem;
+  }
+
+  .detail-item p {
+    margin: 4px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+  }
+
+  .two-col-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  @media (min-width: 768px) {
+    .two-col-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .two-col-grid .section-box {
+      margin-bottom: 0;
+    }
+  }
+
+  .bullet-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--ink-charcoal);
+  }
+
+  .bullet-list li + li {
+    margin-top: 6px;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .faq-item {
+    border: 1px solid var(--border-ink);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    background: var(--xuan-paper);
+  }
+
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .faq-item p {
+    margin: 8px 0 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--ink-charcoal);
+  }
+
+  .cta-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    background: var(--xuan-soft);
+    border-radius: var(--radius-sm);
+    margin-bottom: 14px;
+  }
+
+  .url-preview {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    word-break: break-all;
+    margin-top: 2px;
+  }
+
+  .related-rankings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sub-note,
+  .source-note {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin: 0 0 10px;
+    word-break: break-all;
+  }
+
+  .source-note {
+    margin: 12px 0 0;
+  }
+
+  .callout {
+    padding: 14px 16px;
+    background: var(--xuan-soft);
+    border-left: 3px solid var(--seal-red);
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+</style>

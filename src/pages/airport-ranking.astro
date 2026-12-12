@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { BRANDS, PRIMARY_BRAND, VERIFIED_BRANDS } from '../data/brands';
+import { SITE_CONFIG } from '../data/site';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2026–2027 机场排行榜（资料完整度与商业主推目录）',
+    itemListElement: VERIFIED_BRANDS.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      url: `${SITE_CONFIG.siteUrl}/brands/${b.slug}/`,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="2026–2027 机场排行榜｜综合、稳定、性价比、月付与专线六维榜单｜机场精选"
+  description="机场精选六维机场排行榜：明确区分全站唯一主推品牌（边缘节点）与客观套餐资料口径，涵盖综合榜、稳定榜、性价比榜、月付榜、新手榜与专线榜。"
+  schemas={schemas}
+>
+  <PageHeader
+    title="2026–2027 机场排行榜"
+    subtitle="口径声明：本榜单严格区分“商业主推位置”与“客观套餐资料”，不伪造第三方测速评分与节点延迟排名。"
+    badge="六维专题榜单"
+    breadcrumbs={[{ label: '机场排行榜' }]}
+    coverImg="/images/ink/airport-ranking.webp"
+    coverAlt="2026–2027机场排行榜专题配图"
+  />
+
+  <!-- 榜单锚点目录 -->
+  <nav class="anchor-bar ink-card" aria-label="榜单分类跳转">
+    <a href="#comprehensive">01 综合机场榜</a>
+    <a href="#stable">02 稳定机场榜</a>
+    <a href="#value">03 性价比机场榜</a>
+    <a href="#monthly">04 月付机场榜</a>
+    <a href="#beginner">05 新手入门榜</a>
+    <a href="#iplc">06 专线机场榜</a>
+  </nav>
+
+  <section id="comprehensive" class="rank-section">
+    <div class="section-head">
+      <h2>01｜综合机场榜（以主推与档案完整度列示）</h2>
+      <p>唯一重点主推边缘节点，次级重点收录极连云、光年梯</p>
+    </div>
+
+    <div class="rank-list">
+      {BRANDS.map((b, idx) => (
+        <article class={`rank-card ink-card ${b.tier === 'primary' ? 'is-primary' : ''}`}>
+          <div class="rc-rank mono">#{String(idx + 1).padStart(2, '0')}</div>
+          <div class="rc-body">
+            <div class="rc-top">
+              <h3><a href={`/brands/${b.slug}/`}>{b.name} · {b.englishName}</a></h3>
+              {b.tier === 'primary' && <span class="seal-badge">全站主推</span>}
+              {b.tier === 'secondary' && <span class="ink-badge">次级重点</span>}
+              {b.dataStatus === 'pending_verification' && <span class="ink-badge ink-badge--pending">待核验</span>}
+            </div>
+            <p class="rc-desc">{b.summary}</p>
+            <p class="rc-line"><strong>线路资料：</strong>{b.lineSummary}</p>
+          </div>
+          <div class="rc-side">
+            <div class="rc-price mono">
+              {b.minMonthlyPrice !== null ? `¥${b.minMonthlyPrice}/月起` : '官网实时价'}
+            </div>
+            <div class="rc-btns">
+              <a href={`/brands/${b.slug}/`} class="btn btn-paper btn-sm">深度档案</a>
+              <a href={b.officialUrl} target="_blank" rel="noopener" class="btn btn-seal btn-sm">官方入口</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="stable" class="rank-section ink-card info-panel">
+    <h2>02｜稳定机场榜 · 03｜性价比机场榜 · 04｜月付机场榜</h2>
+    <p>
+      在已核验的 7 家品牌中，<strong>{PRIMARY_BRAND.name}</strong>（¥15/50GB 起）、<strong>速界</strong>（¥15/50GB 起）、<strong>快狸</strong>（¥15/50GB 起）、<strong>可信云</strong>（¥15/60GB 起）均支持 15 元级低门槛月付试错；<strong>极连云</strong>（¥18/100GB）与<strong>光年梯</strong>（¥18/110GB）在 20 元以内月付档提供较高标称月流量。
+    </p>
+    <div id="value"></div>
+    <div id="monthly"></div>
+    <div id="beginner"></div>
+    <div id="iplc"></div>
+    <p>
+      关于 <strong>05｜新手入门榜</strong> 与 <strong>06｜IPLC / IEPL 专线榜</strong>：7 家已核验品牌均在官方资料中宣称采用 IPLC 或 IEPL 专线架构，并支持 Clash Verge Rev / Shadowrocket 等主流通用客户端，建议结合 <a href="/airport-comparison/">横向对比表</a> 与 <a href="/iplc-iepl-airport/">专线百科</a> 按需挑选。
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .anchor-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .rank-section {
+    margin-bottom: 32px;
+  }
+  .rank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .rank-card {
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (min-width: 780px) {
+    .rank-card {
+      grid-template-columns: 52px 1fr 190px;
+      align-items: center;
+    }
+  }
+  .rank-card.is-primary {
+    border-left: 4px solid var(--seal-red);
+    background: linear-gradient(90deg, rgba(180, 71, 53, 0.05) 0%, var(--xuan-card) 45%);
+  }
+  .rc-rank {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--qingdai);
+  }
+  .rc-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .rc-top h3 {
+    margin: 0;
+    font-size: 1.12rem;
+  }
+  .rc-desc {
+    margin: 0 0 6px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+  .rc-line {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--qingdai-dark);
+  }
+  .rc-side {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  @media (min-width: 780px) {
+    .rc-side {
+      grid-column: auto;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+  }
+  .rc-price {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--seal-red);
+  }
+  .rc-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 0.84rem;
+  }
+  .info-panel {
+    padding: 20px 24px;
+  }
+  .info-panel h2 {
+    font-size: 1.2rem;
+    margin: 0 0 10px;
+  }
+</style>

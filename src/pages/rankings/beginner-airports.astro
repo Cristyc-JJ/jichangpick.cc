@@ -1,0 +1,41 @@
+---
+import RankingTopicTemplate from '../../components/RankingTopicTemplate.astro';
+import { VERIFIED_AIRPORTS } from '../../data/airports';
+
+const sorted = [...VERIFIED_AIRPORTS].sort((a, b) => (a.minMonthlyPrice ?? 999) - (b.minMonthlyPrice ?? 999));
+
+const rows = sorted.map((b) => ({
+  brand: b,
+  highlightMetric: `首月门槛 ¥${b.minMonthlyPrice}（${b.minMonthlyQuotaGb}GB）`,
+  criteriaNote: b.tier === 'primary' ? '全站主推 · 支持通用订阅，梯度平滑' : `客户端：${b.clients.slice(0, 3).join(' / ')}`,
+}));
+---
+
+<RankingTopicTemplate
+  title="新手机场选购榜｜2026新手入门预算、月付试错与客户端指南 - 机场精选"
+  description="新手机场选购榜：专为首次购买机场的用户整理 ¥15–¥20 低门槛入门月付方案、开源免费客户端推荐与防踩坑核对清单。"
+  h1="新手机场选购榜与入门套餐指南"
+  subtitle="坚持“首月 ¥15–¥25 月付试错、不直接买年付、选用开源免费客户端”三大新手守则。"
+  badge="新手选购榜"
+  breadcrumbLabel="新手机场选购"
+  canonicalPath="/rankings/beginner-airports/"
+  introParagraphs={[
+    '第一次买机场的新手最容易踩的两个坑：一是被“年付每月 8 块钱”吸引直接锁死一年资金；二是在百度或淘宝花钱买了来路不明的盗版客户端。',
+    '本榜筛选出首月试错门槛控制在 ¥15–¥19.99 之间的已核验品牌，优先推荐支持 Clash Verge Rev、Shadowrocket 等标准通用订阅的方案。',
+  ]}
+  criteriaList={[
+    '首月只买最低门槛月付（¥15–¥20），验证本地宽带后再决定后续周期。',
+    'Windows / macOS / Android 均使用开源免费客户端（¥0 软件成本）。',
+    '看清品牌是否标注“无退款”或优惠码排除体验小包的条款。',
+  ]}
+  rows={rows}
+  metricColumnLabel="新手首月试错门槛"
+  faqs={[
+    { q: '新手第一次买机场，边缘节点的 ¥15 小包和 ¥22 标准版选哪个？', a: '如果当月主要查网页和用 AI 对话（50GB 以内），选 ¥15 小包最稳妥；如果每天还要刷高清视频，直接选 ¥22/120GB 更省单价。' },
+    { q: '新手不会配置客户端怎么办？', a: 'Windows/Mac 推荐使用 Clash Verge Rev，Android 推荐 FlClash 或 v2rayNG，复制官网控制台的订阅链接一键导入即可。' },
+  ]}
+  relatedArticles={[
+    { title: '第一次购买机场应该怎样制定自己的套餐预算', href: '/articles/18-first-time-buyer-budget/' },
+    { title: '机场注册入口如何核验：从域名到实际注册页面', href: '/articles/14-verify-registration-entry/' },
+  ]}
+/>

@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { BRANDS } from '../data/brands';
+import { CLIENTS } from '../data/clients';
+---
+
+<BaseLayout
+  title="HTML 网站地图｜全站栏目、品牌档案与教程索引｜机场精选"
+  description="机场精选（jichangpick.cc）面向用户可阅读的 HTML 网站地图，快速直达所有核心专题、12 家品牌档案、客户端教程与政策页面。"
+>
+  <PageHeader
+    title="全站 HTML 网站地图（Sitemap）"
+    subtitle="一屏总览机场精选全部核心专题、12 家品牌档案、客户端指南与站点政策入口。"
+    badge="全站索引"
+    breadcrumbs={[{ label: 'Sitemap' }]}
+  />
+
+  <div class="sitemap-grid">
+    <section class="ink-card sm-box">
+      <h2>核心推荐与榜单专题</h2>
+      <ul>
+        <li><a href="/">首页（2026–2027机场推荐排行榜）</a></li>
+        <li><a href="/rankings/">机场排行榜总览（8大专题榜）</a></li>
+        <li><a href="/airport-recommend/">2026–2027 机场推荐总览</a></li>
+        <li><a href="/airport-ranking/">机场排行榜（六维榜单）</a></li>
+        <li><a href="/stable-airport/">稳定机场推荐</a></li>
+        <li><a href="/value-airport/">高性价比机场推荐</a></li>
+        <li><a href="/cheap-airport/">便宜机场推荐</a></li>
+        <li><a href="/monthly-airport/">月付机场推荐</a></li>
+        <li><a href="/iplc-iepl-airport/">IPLC / IEPL 专线机场</a></li>
+        <li><a href="/clash-airport/">Clash 机场推荐</a></li>
+        <li><a href="/airport-reviews/">机场评测中心</a></li>
+        <li><a href="/airport-comparison/">机场横向对比</a></li>
+        <li><a href="/airport-prices/">套餐价格总览账本</a></li>
+        <li><a href="/articles/">深度选购文章库（20篇）</a></li>
+        <li><a href="/rss.xml">RSS 订阅源</a></li>
+      </ul>
+    </section>
+
+    <section class="ink-card sm-box">
+      <h2>12 家机场品牌档案</h2>
+      <ul>
+        <li><a href="/brands/">全部品牌档案名录</a></li>
+        {BRANDS.map((b) => (
+          <li><a href={`/brands/${b.slug}/`}>{b.name}（{b.englishName}）</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ink-card sm-box">
+      <h2>客户端、百科与政策页</h2>
+      <ul>
+        <li><a href="/clients/">客户端指南总览</a></li>
+        {CLIENTS.map((c) => (
+          <li><a href={`/clients/${c.slug}/`}>{c.name}</a></li>
+        ))}
+        <li><a href="/network/">线路与协议百科</a></li>
+        <li><a href="/vpn-vs-airport/">VPN 与机场有什么区别</a></li>
+        <li><a href="/risk-alerts/">风险预警与故障排查</a></li>
+        <li><a href="/faq/">常见问题 FAQ</a></li>
+        <li><a href="/about/">关于我们</a></li>
+        <li><a href="/contact/">联系我们</a></li>
+        <li><a href="/privacy/">隐私政策</a></li>
+        <li><a href="/terms/">服务条款</a></li>
+        <li><a href="/disclaimer/">免责声明</a></li>
+        <li><a href="/corrections/">内容纠错</a></li>
+        <li><a href="/updates/">更新记录</a></li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .sitemap-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 768px) { .sitemap-grid { grid-template-columns: repeat(3, 1fr); } }
+  .sm-box { padding: 18px 20px; }
+  .sm-box h2 { font-size: 1.12rem; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .sm-box ul { margin: 0; padding-left: 18px; font-size: 0.9rem; }
+  .sm-box li { margin-bottom: 6px; }
+</style>

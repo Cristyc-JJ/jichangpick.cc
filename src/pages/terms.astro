@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="使用条款与免责声明｜机场推荐、评测及套餐信息说明｜机场精选"
+  description="了解机场精选（jichangpick.cc）的机场推荐标准、品牌评测依据、套餐价格说明、第三方客户端教程、免责声明及内容纠错规则。"
+>
+  <PageHeader
+    title="使用条款与免责声明"
+    subtitle="网站使用规则、信息参考口径、套餐说明、第三方软件边界与用户责任中心。"
+    badge="法律与规则"
+    breadcrumbs={[{ label: '服务条款' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2>1. 网站基本说明</h2>
+    <p>机场精选（jichangpick.cc）提供机场推荐、机场排行榜、12 家机场品牌档案、套餐价格比较、客户端教程、线路百科及风险排查等内容，定位为中文信息与技术知识专题站。</p>
+
+    <h2>2. 信息参考性质</h2>
+    <p>站内品牌资料来源于历史品牌档案、公开套餐说明与用户确认入口。历史资料不代表实时实测结果，本站明确区分官方公开资料、编辑核算与待核验信息。</p>
+
+    <h2>3. 机场推荐与排行榜说明</h2>
+    <p>全站唯一重点主推品牌为边缘节点 EdgeNova，极连云与光年梯为次级重点收录。商业主推位置不等同于全网客观性能绝对排名。</p>
+
+    <h2>4. 机场套餐与价格说明</h2>
+    <p>站内套餐均按“月付 → 年付 → 一次性”静态列示（保留季付、半年付），所有实际价格、流量倍率、重置规则与退款条款均以对应品牌官方结算页面为准。</p>
+
+    <h2>5. 外部服务边界</h2>
+    <p>本站不参与任何外部机场服务商的服务器运维、账务结算、节点调度或售后退款。涉及订单与账户问题，请直接联系对应服务商官方渠道。</p>
+
+    <h2>6. 第三方客户端与软件说明</h2>
+    <p>本站介绍的 Clash Verge Rev、Mihomo Party、Shadowrocket、FlClash、v2rayN、v2rayNG、Karing、Hiddify、OpenClash 均为独立开源或商业软件项目，本站仅提供配置教程，不代表软件开发团队。</p>
+
+    <h2>7. AI 与流媒体使用说明</h2>
+    <p>ChatGPT、Claude、Gemini、Netflix、Disney+ 等服务的可用性受账号状态、地区政策与网络环境共同影响，本站不承诺任何节点可永久稳定访问特定平台。</p>
+
+    <h2>8. 网络技术与术语说明</h2>
+    <p>IPLC、IEPL、BGP、VLESS、Trojan、Shadowsocks 等技术说明仅用于原理科普，不构成对特定服务商物理拓扑的担保。</p>
+
+    <h2>9. 用户使用责任</h2>
+    <p>请遵守所在地适用法律法规，妥善保管个人账户与订阅链接，勿将技术教程用于任何违法用途。</p>
+
+    <h2>10. 隐私与安全</h2>
+    <p>本站不收集用户订阅凭据与个人隐私数据，详见<a href="/privacy/">隐私政策</a>。</p>
+
+    <h2>11. 外部链接属性</h2>
+    <p>站内收录的品牌官方注册入口均保留用户确认的原始域名与参数，访问外部网站请核对浏览器安全连接状态。</p>
+
+    <h2>12. 知识产权</h2>
+    <p>本站原创文案、版面设计与结构化数据受版权保护；各软件及品牌商标归其各自权利人所有。</p>
+
+    <h2>13. 内容纠错与更新</h2>
+    <p>如发现套餐价格变动、链接失效或资料勘误，请通过<a href="/corrections/">内容纠错</a>页面指引反馈；页面更新时间以真实内容变更记录为准。</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.16rem; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+  .prose-card p { margin: 0 0 10px; font-size: 0.94rem; color: var(--ink-muted); }
+</style>

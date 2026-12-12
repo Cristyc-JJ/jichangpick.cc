@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { VERIFIED_BRANDS } from '../data/brands';
+---
+
+<BaseLayout
+  title="IPLC / IEPL 专线机场推荐｜专线原理、口径核验与品牌整理｜机场精选"
+  description="解析 IPLC 国际专线与 IEPL 国际以太网专线的工作原理、与普通 BGP 直连的区别，以及标注专线架构的品牌档案整理。"
+>
+  <PageHeader
+    title="IPLC / IEPL 专线机场推荐与原理辨析"
+    subtitle="理解什么是内网专线、如何区分厂商宣传与真实架构，以及专线套餐的合理预算区间。"
+    badge="专线百科"
+    breadcrumbs={[{ label: '机场推荐', href: '/airport-recommend/' }, { label: 'IPLC / IEPL 专线机场' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2>一、IPLC 与 IEPL 是什么？</h2>
+    <p>
+      <strong>IPLC</strong>（International Private Leased Circuit，国际专线租用电路）与 <strong>IEPL</strong>（International Ethernet Private Line，国际以太网专线）均属于跨境点对点私有传输链路。与普通公网直连不同，专线流量通过国内中转入口进入运营商私有通道直达境外落地机房，能有效避开公网国际出口的晚高峰拥堵。
+    </p>
+
+    <h2>二、如何理性看待“全线 IPLC / IEPL”宣传？</h2>
+    <p>
+      本站遵循证据门禁原则：品牌资料中标注的 IPLC / IEPL 属于<strong>服务商公开资料声明</strong>，并不自动等同于端到端物理独享带宽。实际体验仍取决于入口带宽冗余、落地 IP 质量与高峰期并发调度。
+    </p>
+
+    <h2>三、档案中标注专线资料的品牌</h2>
+    <ul>
+      {VERIFIED_BRANDS.map((b) => (
+        <li>
+          <a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a>：{b.lineSummary}
+        </li>
+      ))}
+    </ul>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.28rem; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+</style>

@@ -1,0 +1,475 @@
+---
+import { MAIN_NAV, SITE_CONFIG } from '../data/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="ink-header">
+  <!-- 导航栏左右边缘漂浮云雾（pointer-events: none） -->
+  <img
+    src="/images/ink/cloud-left.svg"
+    alt=""
+    aria-hidden="true"
+    class="nav-cloud nav-cloud--left cloud-drift-left"
+    width="200"
+    height="50"
+  />
+  <img
+    src="/images/ink/cloud-right.svg"
+    alt=""
+    aria-hidden="true"
+    class="nav-cloud nav-cloud--right cloud-drift-right"
+    width="200"
+    height="50"
+  />
+
+  <div class="container header-inner">
+    <a href="/" class="brand-mark" aria-label={`${SITE_CONFIG.brandName} 首页`}>
+      <img
+        src="/images/ink/logo-square.svg"
+        alt="机场精选 JiChang Pick 品牌标识"
+        class="brand-logo-img"
+        width="38"
+        height="38"
+      />
+      <span class="brand-text">
+        <span class="brand-zh">{SITE_CONFIG.brandName}</span>
+        <span class="brand-en">{SITE_CONFIG.englishName} · jichangpick.cc</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <ul class="nav-list">
+        {MAIN_NAV.map((item) => {
+          const isActive =
+            item.href === '/'
+              ? currentPath === '/'
+              : currentPath.startsWith(item.href);
+          return (
+            <li class={`nav-item ${item.children ? 'has-dropdown' : ''}`}>
+              <a
+                href={item.href}
+                class={`nav-link ${isActive ? 'is-active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+                {item.children && <span class="caret" aria-hidden="true">▾</span>}
+              </a>
+              {item.children && (
+                <div class="scroll-dropdown" role="menu">
+                  <div class="scroll-dropdown-inner">
+                    {item.children.map((sub) => (
+                      <a href={sub.href} class="dropdown-link" role="menuitem">
+                        <span class="dropdown-title">{sub.label}</span>
+                        {sub.desc && <span class="dropdown-desc">{sub.desc}</span>}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/search/" class="seal-search-btn" aria-label="站内搜索" title="站内搜索">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span class="seal-search-text">寻</span>
+      </a>
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobileMenuBtn"
+        aria-expanded="false"
+        aria-controls="mobileNavDrawer"
+        aria-label="打开导航菜单"
+      >
+        <span class="menu-bars" aria-hidden="true">☰</span>
+        <span class="menu-label">目录</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 移动端折叠抽屉菜单（置于 header 外部，避免受 backdrop-filter/sticky 层叠上下文影响） -->
+<div class="mobile-drawer" id="mobileNavDrawer" hidden>
+    <div class="mobile-drawer-inner container">
+      <div class="mobile-drawer-head">
+        <span class="mobile-drawer-title">全站栏目目录</span>
+        <button type="button" class="mobile-close-btn" id="mobileCloseBtn" aria-label="关闭导航菜单">✕</button>
+      </div>
+      <ul class="mobile-nav-list">
+        {MAIN_NAV.map((item) => (
+          <li class="mobile-nav-item">
+            <a href={item.href} class="mobile-nav-link">{item.label}</a>
+            {item.children && (
+              <ul class="mobile-sub-list">
+                {item.children.map((sub) => (
+                  <li>
+                    <a href={sub.href} class="mobile-sub-link">{sub.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+<script>
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const closeBtn = document.getElementById('mobileCloseBtn');
+  const drawer = document.getElementById('mobileNavDrawer');
+
+  function toggleDrawer(open: boolean) {
+    if (!drawer || !menuBtn) return;
+    drawer.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      closeBtn?.focus();
+    } else {
+      menuBtn.focus();
+    }
+  }
+
+  menuBtn?.addEventListener('click', () => {
+    const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+    toggleDrawer(!isOpen);
+  });
+
+  closeBtn?.addEventListener('click', () => toggleDrawer(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer && !drawer.hidden) {
+      toggleDrawer(false);
+    }
+  });
+</script>
+
+<style>
+  .ink-header {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(252, 249, 242, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-ink);
+    box-shadow: 0 4px 20px rgba(31, 27, 24, 0.04);
+    overflow-x: clip;
+  }
+
+  .nav-cloud {
+    position: absolute;
+    top: 8px;
+    width: 190px;
+    height: auto;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.72;
+  }
+
+  .nav-cloud--left {
+    left: 0;
+  }
+
+  .nav-cloud--right {
+    right: 0;
+  }
+
+  @media (max-width: 767px) {
+    .nav-cloud {
+      width: 120px;
+      opacity: 0.5;
+    }
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: var(--header-height);
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink-black);
+    flex-shrink: 0;
+  }
+
+  .brand-logo-img {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(31, 27, 24, 0.12);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-zh {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .brand-en {
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  @media (min-width: 1120px) {
+    .desktop-nav {
+      display: block;
+    }
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 2px;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-black);
+    white-space: nowrap;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    background: rgba(220, 231, 226, 0.72);
+    color: var(--qingdai-dark);
+  }
+
+  .nav-link.is-active {
+    box-shadow: inset 0 -2px 0 var(--seal-red);
+  }
+
+  .caret {
+    font-size: 0.7rem;
+    opacity: 0.7;
+  }
+
+  /* 卷轴展开感下拉菜单 */
+  .scroll-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 248px;
+    padding-top: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scaleY(0.95);
+    transform-origin: top center;
+    transition: opacity 0.22s var(--ease-ink), transform 0.24s var(--ease-ink), visibility 0.22s;
+    z-index: 120;
+  }
+
+  .nav-item.has-dropdown:hover .scroll-dropdown,
+  .nav-item.has-dropdown:focus-within .scroll-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scaleY(1);
+  }
+
+  .scroll-dropdown-inner {
+    background: var(--xuan-elevated);
+    border: 1px solid var(--border-ink-strong);
+    border-top: 3px solid var(--qingdai);
+    border-bottom: 3px solid var(--qingdai);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-ink-md);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dropdown-link {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border-bottom: 1px dashed rgba(31, 27, 24, 0.08);
+  }
+
+  .dropdown-link:last-child {
+    border-bottom: none;
+  }
+
+  .dropdown-link:hover {
+    background: rgba(220, 231, 226, 0.55);
+  }
+
+  .dropdown-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-black);
+  }
+
+  .dropdown-desc {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* 印章式搜索按钮 */
+  .seal-search-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--seal-red);
+    color: var(--xuan-paper);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 0.86rem;
+    box-shadow: 0 3px 10px rgba(180, 71, 53, 0.24);
+    transition: transform 0.2s var(--ease-ink), background-color 0.2s ease;
+  }
+
+  .seal-search-btn:hover {
+    background: var(--seal-red-hover);
+    color: var(--xuan-paper);
+    transform: translateY(-1px);
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-ink-strong);
+    background: var(--xuan-elevated);
+    color: var(--ink-black);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  @media (min-width: 1120px) {
+    .mobile-menu-toggle {
+      display: none;
+    }
+  }
+
+  .mobile-drawer {
+    position: fixed;
+    inset: var(--header-height) 0 0 0;
+    background: rgba(247, 242, 232, 0.98);
+    overflow-y: auto;
+    z-index: 150;
+    border-top: 1px solid var(--border-ink);
+  }
+
+  .mobile-drawer-inner {
+    padding-top: 16px;
+    padding-bottom: 40px;
+  }
+
+  .mobile-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border-ink);
+  }
+
+  .mobile-drawer-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--qingdai-dark);
+  }
+
+  .mobile-close-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-ink);
+    background: var(--xuan-card);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .mobile-nav-list,
+  .mobile-sub-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-nav-item {
+    border-bottom: 1px dashed var(--border-ink);
+    padding: 6px 0;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--ink-black);
+  }
+
+  .mobile-sub-list {
+    padding-left: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 4px;
+    padding-bottom: 8px;
+  }
+
+  .mobile-sub-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+</style>

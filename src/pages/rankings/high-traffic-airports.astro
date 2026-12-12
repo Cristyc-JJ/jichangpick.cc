@@ -1,0 +1,45 @@
+---
+import RankingTopicTemplate from '../../components/RankingTopicTemplate.astro';
+import { VERIFIED_AIRPORTS } from '../../data/airports';
+
+const rows = VERIFIED_AIRPORTS.map((b) => {
+  const highPlan = [...b.plans]
+    .filter((p) => p.cycle === '月付' && (p.quotaGb ?? 0) >= 400)
+    .sort((a, c) => (c.quotaGb ?? 0) - (a.quotaGb ?? 0))[0];
+  const onetime = b.plans.find((p) => p.cycle === '一次性付费');
+  return {
+    brand: b,
+    highlightMetric: highPlan ? `${highPlan.name}：¥${highPlan.priceCny} / ${highPlan.quotaText}` : '最高月付 200GB–300GB',
+    criteriaNote: onetime ? `另含一次性包：¥${onetime.priceCny} (${onetime.quotaText})` : '暂未收录一次性流量包',
+  };
+});
+---
+
+<RankingTopicTemplate
+  title="大流量机场套餐榜｜500GB–1200GB大流量与不限时流量包对比 - 机场精选"
+  description="大流量机场套餐榜：整理提供 500GB、1000GB 及以上月付大流量档位与永久不限时流量包的机场品牌，对比单位流量成本。"
+  h1="大流量机场套餐与不限时流量包榜单"
+  subtitle="聚焦 400GB–1200GB 大流量月付梯度以及永久不限时一次性流量包，服务高频影音与多端重度同步需求。"
+  badge="大流量专题榜"
+  breadcrumbLabel="大流量套餐"
+  canonicalPath="/rankings/high-traffic-airports/"
+  introParagraphs={[
+    '对于需要高频观看 4K 流媒体、同步大型海外开发镜像或全家多设备并发的用户，入门的 50GB–100GB 月付往往不到半个月就会耗尽。',
+    '本榜集中整理已核验品牌的大流量月付上限（最高达 1000GB–1200GB/月）以及不限时一次性流量包的真实单价，防止在错误周期上多花冤枉钱。',
+  ]}
+  criteriaList={[
+    '对比大流量档位的每 GB 单价是否确实低于标准中档（部分品牌大流量档单位单价并未打折）。',
+    '明确区分“每月 1000GB 周期套餐”与“一次性不限时 100GB/450GB 流量包”的适用场景。',
+    '重度用户务必核对是否标注“不限设备”与 1x 倍率。',
+  ]}
+  rows={rows}
+  metricColumnLabel="代表大流量月付档"
+  faqs={[
+    { q: '每个月用 400GB，买边缘节点极界高级版还是买永久不限时 450G？', a: '明显买极界高级版月付（¥100/499GB）更划算；永久不限时 450G（¥399）的每 GB 单价是月付的四倍，只适合低频备用。' },
+    { q: '大流量套餐会因为用得多而被限速吗？', a: '已核验 7 家品牌档案均未标注人为限速，但仍建议遵守各自服务条款避免异常多 IP 滥用。' },
+  ]}
+  relatedArticles={[
+    { title: '机场不限时流量包如何判断：额度、有效期与使用限制', href: '/articles/10-unlimited-time-pack-guide/' },
+    { title: '机场多设备套餐怎么比较：同时在线与设备规则', href: '/articles/12-multi-device-plan-rules/' },
+  ]}
+/>

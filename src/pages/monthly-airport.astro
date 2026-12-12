@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { PRIMARY_BRAND, VERIFIED_BRANDS } from '../data/brands';
+---
+
+<BaseLayout
+  title="月付机场推荐｜按月付费、低门槛试错与防跑路策略｜机场精选"
+  description="月付机场推荐专题：为什么新手与谨慎用户优先选择月付？整理边缘节点、极连云、光年梯等月付套餐起步价与试错建议。"
+>
+  <PageHeader
+    title="月付机场推荐：灵活试错与沉没成本控制"
+    subtitle="在无法提前验证本地宽带晚高峰表现的前提下，月付是成本最低、最理性的起步方式。"
+    badge="月付专题"
+    breadcrumbs={[{ label: '机场推荐', href: '/airport-recommend/' }, { label: '月付机场推荐' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2>一、为什么强烈建议优先月付？</h2>
+    <p>
+      机场服务受运营商晚高峰路由、域名调整及个人设备环境影响较大。月付只需付出 ¥15–¥25 的单月成本即可完成真实环境验证，即使不合用也能在月底无痛切换，避免大额年付资金沉淀风险。
+    </p>
+
+    <h2>二、月付主力推荐：{PRIMARY_BRAND.name}</h2>
+    <p>
+      <strong><a href={`/brands/${PRIMARY_BRAND.slug}/`}>{PRIMARY_BRAND.name}</a></strong> 提供 ¥15/50GB（体验小包）与 ¥22/120GB（极界标准月付）两档高频入门月付，适合先用 ¥15 小包测试 30 天，确认满意后再按需升级至 200GB/250GB 档位。
+    </p>
+
+    <h2>三、全部已核验品牌月付起步一览</h2>
+    <ul>
+      {VERIFIED_BRANDS.map((b) => (
+        <li>
+          <a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a>：¥{b.minMonthlyPrice}/月 起（{b.minMonthlyQuotaGb}GB）
+        </li>
+      ))}
+    </ul>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.28rem; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+</style>

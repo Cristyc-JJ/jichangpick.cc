@@ -1,0 +1,44 @@
+---
+import RankingTopicTemplate from '../../components/RankingTopicTemplate.astro';
+import { VERIFIED_AIRPORTS } from '../../data/airports';
+
+const sorted = [...VERIFIED_AIRPORTS].sort((a, b) => (a.minAnnualPrice ?? 999) - (b.minAnnualPrice ?? 999));
+
+const rows = sorted.map((b) => {
+  const monthlyAvg = ((b.minAnnualPrice ?? 0) / 12).toFixed(2);
+  return {
+    brand: b,
+    highlightMetric: `¥${b.minAnnualPrice} / 年（折合 ¥${monthlyAvg}/月 · ${b.minAnnualQuotaGb}GB/月）`,
+    criteriaNote: b.tier === 'primary' ? '全站主推 · 另含 ¥225/120GB 标准年付' : `退款政策：${b.refundPolicy}`,
+  };
+});
+---
+
+<RankingTopicTemplate
+  title="年付机场套餐比较榜｜¥89–¥255长期年付价格与折扣对比 - 机场精选"
+  description="年付机场套餐比较榜：对比 7 家已核验品牌的轻量年付与标准年付实付总价、折合月费、重置费用及价格倒挂排查。"
+  h1="年付机场套餐比较榜"
+  subtitle="对照各品牌最低年付门槛、每月重置流量额度与折合月均花费，帮你避开价格倒挂与无退款风险。"
+  badge="年付比较榜"
+  breadcrumbLabel="年付机场比较"
+  canonicalPath="/rankings/annual-airports/"
+  introParagraphs={[
+    '百元以内的轻量年付适合已经通过月付验证了本地网络稳定性、且每月流量消耗稳定在 45GB–70GB 以内的用户。',
+    '购买年付前务必核对两件事：一是年付总价是否确实低于单月累加（如快狸部分档位存在倒挂）；二是看清无退款限制。',
+  ]}
+  criteriaList={[
+    '折合月费 = 年付实付总价 ÷ 12（每月流量按月重置，不结转）。',
+    '边缘节点限时年付 ¥98（45GB/月），极界标准年付 ¥225（120GB/月，约 8.5 折）。',
+    '未核实品牌与未做月付验证前，不建议直接买任何年付档位。',
+  ]}
+  rows={rows}
+  metricColumnLabel="最低年付方案"
+  faqs={[
+    { q: '轻量年付（¥89–¥98/年）给的 45–60GB 流量是一整年一共 60GB 吗？', a: '不是。在已核验的 7 家品牌中，轻量年付的 45GB–70GB 均指“每月发放额度”，每个月重置一次。' },
+    { q: '为什么快狸森狸年付 ¥120 排在最后？', a: '因为 ¥120/年仅提供 30GB/月（每 GB 约 ¥0.333），单价高于其余几家百元内年付方案。' },
+  ]}
+  relatedArticles={[
+    { title: '机场年付套餐价格之外还需要检查什么', href: '/articles/09-annual-plan-hidden-checks/' },
+    { title: '长期使用机场应该怎样比较年付和月付方案', href: '/articles/19-long-term-annual-vs-monthly/' },
+  ]}
+/>

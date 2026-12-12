@@ -1,0 +1,560 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../data/site';
+import { AIRPORTS, PRIMARY_AIRPORT, VERIFIED_AIRPORTS } from '../data/airports';
+import { HOME_FAQS } from '../data/faqs';
+
+const seoTitle = '2026–2027机场推荐排行榜｜12家机场品牌、套餐价格与线路对比 - 机场精选';
+const seoDescription =
+  '机场精选专注2026–2027机场推荐与机场排行榜，整理12家机场品牌资料，涵盖品牌介绍、套餐价格、IPLC/IEPL线路、流量倍率、协议支持及客户端兼容，提供机场推荐榜单、品牌档案和选购参考。';
+
+const allArticles = (await getCollection('articles')).sort((a, b) => a.id.localeCompare(b.id));
+const featuredArticles = allArticles.slice(0, 6);
+
+const categoryRankings = [
+  { title: '综合机场推荐榜', tag: '12家综合整理', desc: '首位重点主推边缘节点 EdgeNova，其余 11 家按档案完整度列示。', href: '/rankings/' },
+  { title: '稳定机场推荐专题', tag: '线路稳定性', desc: '拆解入口冗余、晚高峰丢包与延迟判断依据，不虚构稳定率。', href: '/rankings/stable-airports/' },
+  { title: '高性价比机场排行榜', tag: '每 GB 成本', desc: '以实际月付/年付价格与流量额度为基准进行同口径核算。', href: '/rankings/value-airports/' },
+  { title: '月付机场推荐榜', tag: '¥15–¥25 起步', desc: '按月付费试错方案整理，降低本地网络不兼容风险。', href: '/rankings/monthly-airports/' },
+  { title: '年付机场套餐比较榜', tag: '¥89–¥255 / 年', desc: '对比轻量年付、标准年付折扣率与价格倒挂排查。', href: '/rankings/annual-airports/' },
+  { title: 'IPLC / IEPL 机场专题榜', tag: '专线资料', desc: '区分品牌公开专线宣传与实际测试证据。', href: '/rankings/iplc-iepl/' },
+  { title: '大流量机场套餐榜', tag: '300GB–1500GB', desc: '大流量月付梯度与一次性不限时流量包整理。', href: '/rankings/high-traffic-airports/' },
+  { title: '新手机场选购榜', tag: '入门方案', desc: '首次购买机场的入门预算与低门槛月付对照。', href: '/rankings/beginner-airports/' },
+];
+
+const priceRows = VERIFIED_AIRPORTS.flatMap((b) => {
+  const monthly = b.plans.find((p) => p.cycle === '月付');
+  const annual = b.plans.find((p) => p.cycle === '年付');
+  const onetime = b.plans.find((p) => p.cycle === '一次性付费');
+  return [monthly, annual, onetime]
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .map((p) => ({
+      brandName: b.name,
+      brandSlug: b.slug,
+      tier: b.tier,
+      planName: p.name,
+      cycle: p.cycle,
+      priceCny: p.priceCny,
+      quotaText: p.quotaText,
+      quotaPeriod: p.quotaPeriod,
+      multiplier: b.multiplier,
+      deviceRule: b.concurrentDevices,
+      protocol: b.protocols[0] || '通用订阅',
+      status: '品牌公开资料',
+    }));
+});
+
+const homeSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+    name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.englishName}`,
+    url: SITE_CONFIG.siteUrl,
+    logo: `${SITE_CONFIG.siteUrl}/images/ink/logo-square.svg`,
+    description: seoDescription,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_CONFIG.siteUrl}/#website`,
+    url: SITE_CONFIG.siteUrl,
+    name: SITE_CONFIG.brandName,
+    inLanguage: 'zh-CN',
+    publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE_CONFIG.siteUrl}/search/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2026–2027机场推荐排行榜',
+    itemListElement: AIRPORTS.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${b.name} ${b.englishName}`,
+      url: `${SITE_CONFIG.siteUrl}/brands/${b.slug}/`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: HOME_FAQS.slice(0, 6).map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout title={seoTitle} description={seoDescription} schemas={homeSchemas}>
+  <!-- 第一屏：机场推荐 Hero（突出机场推荐排行榜与12家品牌业务） -->
+  <section class="ranking-hero" aria-label="2026–2027机场推荐排行榜导览">
+    <div class="hero-inner-grid">
+      <div class="hero-left">
+        <div class="hero-badges">
+          <span class="seal-badge">2026–2027 机场推荐</span>
+          <span class="ink-badge">机场排行榜 · 12家品牌档案 · 套餐价格对比</span>
+        </div>
+
+        <h1 class="hero-h1">2026–2027机场推荐排行榜</h1>
+        <p class="hero-sub">
+          精选机场品牌与套餐资料，集中查看机场推荐、线路架构、流量价格和品牌档案。覆盖12家机场品牌资料整理，帮助用户快速比较不同机场服务。
+        </p>
+
+        <div class="hero-quick-grid">
+          <a href="#ranking-board" class="hq-btn hq-btn--primary">查看机场推荐榜单 ↓</a>
+          <a href="#featured-edgenova" class="hq-btn hq-btn--seal">边缘节点重点推荐 ↓</a>
+          <a href="/brands/" class="hq-btn">12家品牌档案入口 →</a>
+          <a href="/airport-prices/" class="hq-btn">套餐价格对比入口 →</a>
+        </div>
+
+        <div class="hero-meta-bar">
+          <span>收录机场：<strong class="mono">12 家</strong>（7 家完整档案 / 5 家待核实）</span>
+          <span>排行榜专题：<strong class="mono">8 大榜单</strong></span>
+          <span>资料更新：<strong class="mono">{SITE_CONFIG.updatedAt}</strong></span>
+        </div>
+      </div>
+
+      <!-- 右侧：边缘节点 EdgeNova 真实品牌 Logo 与重点推荐信息 -->
+      <aside class="hero-brand-box" aria-label="唯一重点推荐：边缘节点 EdgeNova">
+        <div class="hbb-head">
+          <img
+            src={PRIMARY_AIRPORT.logo}
+            alt="边缘节点 EdgeNova 官方品牌 Logo"
+            width="64"
+            height="64"
+            class="brand-logo-sq"
+          />
+          <div>
+            <span class="seal-badge">第一重点推荐</span>
+            <p class="hbb-name">{PRIMARY_AIRPORT.name} <span class="mono">{PRIMARY_AIRPORT.englishName}</span></p>
+          </div>
+        </div>
+        <ul class="hbb-specs">
+          <li><strong>套餐价格：</strong>月付 ¥15/50GB 起 · 标准版 ¥22/120GB · 年付 ¥98 起</li>
+          <li><strong>线路与倍率：</strong>IPLC 专线资料 · 1 倍率 · 不限设备</li>
+          <li><strong>协议与客户端：</strong>通用订阅支持 Clash / Shadowrocket / v2rayN</li>
+        </ul>
+        <div class="hbb-actions">
+          <a href={PRIMARY_AIRPORT.registrationUrl} target="_blank" rel="noopener" class="btn btn-seal btn-sm">官方注册入口 →</a>
+          <a href={`/brands/${PRIMARY_AIRPORT.slug}/`} class="btn btn-paper btn-sm">品牌档案详情</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 第二屏：首屏下方直接进入 2026–2027 机场推荐排行榜 -->
+  <section id="ranking-board" class="home-block" aria-label="2026–2027机场推荐排行榜">
+    <div class="section-head">
+      <h2>2026–2027机场推荐排行榜</h2>
+      <p>按照品牌资料、套餐条件、线路信息和选购需求整理（编辑展示顺序，非统一实测性能排名 · 更新：{SITE_CONFIG.updatedAt}）</p>
+    </div>
+
+    <div class="rank-board">
+      {AIRPORTS.map((b, idx) => (
+        <article class={`rank-row ink-card ${b.tier === 'primary' ? 'is-primary' : ''}`}>
+          <div class="rr-left">
+            <span class={`rr-num mono ${idx === 0 ? 'is-top' : ''}`}>#{String(idx + 1).padStart(2, '0')}</span>
+            <img src={b.logo} alt={`${b.name} ${b.englishName} Logo`} width="56" height="56" class="brand-logo-rank" loading={idx < 3 ? 'eager' : 'lazy'} />
+          </div>
+
+          <div class="rr-mid">
+            <div class="rr-title-line">
+              <h3><a href={`/brands/${b.slug}/`}>{b.name} {b.englishName}</a></h3>
+              {b.tier === 'primary' ? (
+                <span class="seal-badge">第一推荐 · 唯一重点主推</span>
+              ) : b.dataStatus === 'verified_archive' ? (
+                <span class="ink-badge ink-badge--bamboo">品牌资料收录</span>
+              ) : (
+                <span class="ink-badge ink-badge--pending">待核实资料</span>
+              )}
+              <span class="rr-updated mono">核验：{b.lastVerified}</span>
+            </div>
+            <p class="rr-desc">{b.shortDescription}</p>
+            <div class="rr-specs">
+              <span><strong>线路：</strong>{b.lineArchitecture}</span>
+              <span><strong>倍率/设备：</strong>{b.multiplier} · {b.concurrentDevices}</span>
+              <span><strong>协议：</strong>{b.protocols[0]}</span>
+            </div>
+          </div>
+
+          <div class="rr-right">
+            <div class="rr-price">
+              {b.minMonthlyPrice !== null ? (
+                <>
+                  <strong class="mono">¥{b.minMonthlyPrice}</strong><span>/月起 ({b.minMonthlyQuotaGb}GB)</span>
+                  <div class="rr-annual mono">年付 ¥{b.minAnnualPrice} 起</div>
+                </>
+              ) : (
+                <span class="rr-pending">套餐价格待核实</span>
+              )}
+            </div>
+            <div class="rr-btns">
+              <a href={`/brands/${b.slug}/`} class="btn btn-paper btn-sm">品牌档案</a>
+              <a href={b.registrationUrl} target="_blank" rel="noopener" class="btn btn-seal btn-sm">注册入口</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 第三屏：本期重点推荐机场（边缘节点 EdgeNova 独立展示） -->
+  <section id="featured-edgenova" class="home-block" aria-label="本期重点推荐机场">
+    <div class="section-head">
+      <h2>本期重点推荐机场｜边缘节点 EdgeNova</h2>
+      <p>全站唯一重点商业主推品牌 · 完整套餐、线路、倍率、协议与适用场景</p>
+    </div>
+
+    <div class="edgenova-panel ink-card">
+      <div class="ep-top">
+        <div class="ep-identity">
+          <img src={PRIMARY_AIRPORT.logo} alt="边缘节点 EdgeNova 品牌 Logo" width="88" height="88" class="brand-logo-lg" />
+          <div>
+            <div class="ep-tags">
+              <span class="seal-badge">唯一重点主推</span>
+              <span class="ink-badge">IPLC 专线资料</span>
+              <span class="ink-badge ink-badge--bamboo">倍率：{PRIMARY_AIRPORT.multiplier}</span>
+              <span class="ink-badge">{PRIMARY_AIRPORT.concurrentDevices}</span>
+            </div>
+            <h3>{PRIMARY_AIRPORT.name}（{PRIMARY_AIRPORT.englishName}）</h3>
+            <p class="ep-summary">{PRIMARY_AIRPORT.fullDescription.split('\n\n')[0]}</p>
+          </div>
+        </div>
+        <div class="ep-ctas">
+          <a href={PRIMARY_AIRPORT.registrationUrl} target="_blank" rel="noopener" class="btn btn-seal">前往官方注册入口 →</a>
+          <a href={`/brands/${PRIMARY_AIRPORT.slug}/`} class="btn btn-paper">查看完整品牌档案</a>
+        </div>
+      </div>
+
+      <div class="ep-grid">
+        <div class="ep-cell">
+          <h4>已核实套餐信息（月付 → 年付 → 一次性）</h4>
+          <ul>
+            <li><strong>月付：</strong>¥15/50GB（体验）、¥22/120GB（标准）、¥35/200GB、¥50/250GB、¥100/499GB、¥200/1000GB</li>
+            <li><strong>年付：</strong>¥98/45GB每月（限时）、¥225/120GB每月、¥357/200GB每月</li>
+            <li><strong>一次性不限时：</strong>¥100/100GB、¥399/450GB</li>
+          </ul>
+        </div>
+        <div class="ep-cell">
+          <h4>线路架构、协议与适用场景</h4>
+          <ul>
+            <li><strong>线路与地区：</strong>{PRIMARY_AIRPORT.lineArchitecture}；覆盖香港(20)、台湾(10)、日本(10)、新加坡(10)、美国(10)、韩国(3)。</li>
+            <li><strong>协议与客户端：</strong>{PRIMARY_AIRPORT.protocols.join('、')}；兼容 {PRIMARY_AIRPORT.clients.slice(0, 5).join('、')}。</li>
+            <li><strong>注意事项：</strong>优惠码 <code>xk808</code> 排除 ¥15 体验小包；本站未执行独立测速。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第四屏：8 大机场分类排行榜 -->
+  <section class="home-block" aria-label="机场分类排行榜">
+    <div class="section-head">
+      <h2>机场分类排行榜专题</h2>
+      <p>8 个独立筛选榜单专题，分别解决不同预算、周期与线路选购问题</p>
+    </div>
+    <div class="cat-rank-grid">
+      {categoryRankings.map((c, i) => (
+        <a href={c.href} class="cat-rank-card ink-card">
+          <div class="crc-top">
+            <span class="mono crc-idx">0{i + 1}</span>
+            <span class="ink-badge">{c.tag}</span>
+          </div>
+          <h3>{c.title}</h3>
+          <p>{c.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 第五屏：12 家品牌档案总览 -->
+  <section class="home-block" aria-label="12家机场品牌档案">
+    <div class="section-head">
+      <h2>12家机场品牌档案</h2>
+      <p>逐家录入官方品牌 Logo、简介、套餐价格、线路资料、协议支持与官方注册入口</p>
+    </div>
+    <div class="archive-grid">
+      {AIRPORTS.map((b) => (
+        <div class={`archive-tile ink-card ${b.tier === 'primary' ? 'is-primary' : ''}`}>
+          <div class="at-head">
+            <img src={b.logo} alt={`${b.name} ${b.englishName} Logo`} width="72" height="72" class="brand-logo-sm" loading="lazy" />
+            <div>
+              <h3><a href={`/brands/${b.slug}/`}>{b.name}</a></h3>
+              <span class="mono at-en">{b.englishName} · 更新 {b.lastVerified}</span>
+            </div>
+          </div>
+          <p class="at-desc">{b.shortDescription}</p>
+          <p class="at-line"><strong>线路：</strong>{b.lineArchitecture}</p>
+          <p class="at-proto"><strong>协议：</strong>{b.protocols[0]}</p>
+          <div class="at-foot">
+            <a href={`/brands/${b.slug}/`}>独立档案 →</a>
+            <a href={b.registrationUrl} target="_blank" rel="noopener">官方入口</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 第六屏：套餐价格比较表 -->
+  <section class="home-block" aria-label="机场套餐价格比较">
+    <div class="section-head">
+      <h2>机场套餐价格比较表</h2>
+      <p>严格按“月付 → 年付 → 一次性”排序展示；待核实品牌不自行补齐价格</p>
+    </div>
+    <div class="table-scroll">
+      <table class="ink-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>套餐名称</th>
+            <th>计费周期</th>
+            <th>价格</th>
+            <th>流量额度</th>
+            <th>流量周期</th>
+            <th>倍率</th>
+            <th>设备规则</th>
+            <th>协议</th>
+            <th>资料状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          {priceRows.map((row) => (
+            <tr>
+              <td>
+                <strong><a href={`/brands/${row.brandSlug}/`}>{row.brandName}</a></strong>
+                {row.tier === 'primary' && <span class="seal-badge" style="margin-left:4px;">主推</span>}
+              </td>
+              <td>{row.planName}</td>
+              <td><span class="ink-badge">{row.cycle}</span></td>
+              <td class="mono">¥{row.priceCny}</td>
+              <td class="mono">{row.quotaText}</td>
+              <td>{row.quotaPeriod}</td>
+              <td class="mono">{row.multiplier}</td>
+              <td>{row.deviceRule}</td>
+              <td>{row.protocol}</td>
+              <td>{row.status}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="block-actions">
+      <a href="/airport-prices/" class="btn btn-paper">查看全部 12 家完整价格账本 →</a>
+      <a href="/airport-comparison/" class="btn btn-ink">进入每 GB 成本横向对比 →</a>
+    </div>
+  </section>
+
+  <!-- 第七屏：机场选购文章 -->
+  <section class="home-block" aria-label="机场选购文章">
+    <div class="section-head">
+      <h2>机场选购与榜单解读文章</h2>
+      <p>聚焦榜单解读、每 GB 成本核算、入口核验与预算制定 · 共 {allArticles.length} 篇深度长文</p>
+    </div>
+    <div class="articles-mosaic">
+      {featuredArticles.map((art) => (
+        <a href={`/articles/${art.id}/`} class="art-card ink-card">
+          <img src={art.data.cover} alt={art.data.coverAlt} width="1200" height="675" loading="lazy" class="art-thumb-169" />
+          <div class="art-card-body">
+            <span class="ink-badge">{art.data.category}</span>
+            <h3>{art.data.title}</h3>
+            <p>{art.data.answerFirst}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="block-actions">
+      <a href="/articles/" class="btn btn-seal">查看全部 {allArticles.length} 篇机场选购文章 →</a>
+    </div>
+  </section>
+
+  <!-- 第八屏：FAQ -->
+  <section class="home-block" aria-label="机场购买前常见问题">
+    <div class="section-head">
+      <h2>机场购买前常见问题 FAQ</h2>
+      <p>真实购买前核对与排障问答</p>
+    </div>
+    <div class="faq-accordion">
+      {HOME_FAQS.slice(0, 8).map((faq, idx) => (
+        <details class="faq-item ink-card" open={idx === 0}>
+          <summary class="faq-q">
+            <span class="ink-badge">{faq.category}</span>
+            <span>{faq.question}</span>
+          </summary>
+          <div class="faq-a">
+            <p>{faq.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+    <div class="block-actions">
+      <a href="/faq/" class="btn btn-paper">查看完整 FAQ 专题 →</a>
+      <a href="/clients/" class="btn btn-paper">查看客户端指南 →</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .home-block { margin-bottom: 28px; }
+
+  .ranking-hero {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-ink-strong);
+    padding: 20px 22px;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, var(--xuan-elevated) 0%, rgba(220, 231, 226, 0.35) 100%);
+  }
+
+  .hero-inner-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+
+  @media (min-width: 820px) {
+    .hero-inner-grid { grid-template-columns: 1.35fr 0.95fr; }
+  }
+
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .hero-h1 { font-size: clamp(1.6rem, 2.8vw, 2.15rem); margin: 0 0 8px; }
+  .hero-sub { margin: 0 0 14px; font-size: 0.94rem; color: var(--ink-muted); }
+
+  .hero-quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .hq-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    font-weight: 600;
+    background: var(--xuan-elevated);
+    border: 1px solid var(--border-ink-strong);
+    color: var(--ink-black);
+    text-align: center;
+  }
+
+  .hq-btn--primary { background: var(--ink-black); color: var(--xuan-paper); border-color: var(--ink-black); }
+  .hq-btn--seal { background: var(--seal-red); color: var(--xuan-paper); border-color: var(--seal-red); }
+  .hq-btn:hover { opacity: 0.92; }
+
+  .hero-meta-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.8rem; color: var(--ink-muted); }
+
+  .hero-brand-box {
+    background: var(--xuan-elevated);
+    border: 1px solid var(--border-ink-strong);
+    border-top: 3px solid var(--seal-red);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: var(--shadow-ink-sm);
+  }
+
+  .hbb-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .brand-logo-sq { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; }
+  .hbb-name { margin: 4px 0 0; font-family: var(--font-serif); font-weight: 700; font-size: 1.12rem; }
+  .hbb-specs { margin: 0 0 12px; padding-left: 16px; font-size: 0.83rem; color: var(--ink-muted); }
+  .hbb-specs li { margin-bottom: 4px; }
+  .hbb-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* 排行榜 */
+  .rank-board { display: flex; flex-direction: column; gap: 10px; }
+  .rank-row { padding: 14px 16px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 780px) {
+    .rank-row { grid-template-columns: 106px 1fr 188px; align-items: center; }
+  }
+  .rank-row.is-primary {
+    border-left: 4px solid var(--seal-red);
+    background: linear-gradient(90deg, rgba(180, 71, 53, 0.05) 0%, var(--xuan-card) 40%);
+  }
+  .rr-left { display: flex; align-items: center; gap: 10px; }
+  .rr-num { font-size: 1.15rem; font-weight: 800; color: var(--qingdai); min-width: 34px; }
+  .rr-num.is-top { color: var(--seal-red); }
+  .brand-logo-rank { width: 56px; height: 56px; object-fit: contain; flex-shrink: 0; }
+  .rr-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .rr-title-line h3 { margin: 0; font-size: 1.08rem; }
+  .rr-updated { font-size: 0.75rem; color: var(--ink-light); }
+  .rr-desc { margin: 0 0 6px; font-size: 0.84rem; color: var(--ink-muted); }
+  .rr-specs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; color: var(--qingdai-dark); }
+  .rr-right { display: flex; flex-direction: column; gap: 8px; }
+  @media (min-width: 780px) { .rr-right { align-items: flex-end; text-align: right; } }
+  .rr-price strong { font-size: 1.2rem; color: var(--seal-red); }
+  .rr-price span { font-size: 0.8rem; color: var(--ink-muted); }
+  .rr-annual { font-size: 0.78rem; color: var(--qingdai-dark); }
+  .rr-pending { font-size: 0.84rem; color: var(--ink-muted); }
+  .rr-btns { display: flex; gap: 6px; }
+  .btn-sm { min-height: 36px; padding: 6px 10px; font-size: 0.82rem; }
+
+  /* 边缘节点独立展示 */
+  .edgenova-panel { padding: 18px 20px; border-left: 4px solid var(--seal-red); }
+  .ep-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+    gap: 14px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px dashed var(--border-ink);
+  }
+  .ep-identity { display: flex; gap: 14px; align-items: flex-start; flex: 1; min-width: 260px; }
+  .brand-logo-lg { width: 88px; height: 88px; object-fit: contain; flex-shrink: 0; }
+  .ep-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .ep-identity h3 { margin: 0 0 6px; font-size: 1.25rem; }
+  .ep-summary { margin: 0; font-size: 0.88rem; color: var(--ink-muted); }
+  .ep-ctas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ep-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 740px) { .ep-grid { grid-template-columns: 1fr 1fr; } }
+  .ep-cell { background: var(--xuan-elevated); border: 1px solid var(--border-ink); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .ep-cell h4 { margin: 0 0 6px; font-size: 0.94rem; color: var(--qingdai-dark); }
+  .ep-cell ul { margin: 0; padding-left: 16px; font-size: 0.84rem; color: var(--ink-muted); }
+  .ep-cell li { margin-bottom: 4px; }
+
+  /* 分类排行榜 */
+  .cat-rank-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 600px) { .cat-rank-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .cat-rank-grid { grid-template-columns: repeat(4, 1fr); } }
+  .cat-rank-card { padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .crc-top { display: flex; justify-content: space-between; align-items: center; }
+  .crc-idx { font-weight: 800; color: var(--qingdai); }
+  .cat-rank-card h3 { font-size: 0.98rem; margin: 2px 0 0; }
+  .cat-rank-card p { margin: 0; font-size: 0.8rem; color: var(--ink-muted); }
+
+  /* 12 家品牌档案 */
+  .archive-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .archive-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 920px) { .archive-grid { grid-template-columns: repeat(3, 1fr); } }
+  .archive-tile { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .archive-tile.is-primary { border-top: 3px solid var(--seal-red); }
+  .at-head { display: flex; align-items: center; gap: 10px; }
+  .brand-logo-sm { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
+  .at-head h3 { margin: 0; font-size: 1.04rem; }
+  .at-en { font-size: 0.74rem; color: var(--ink-muted); }
+  .at-desc { margin: 4px 0 0; font-size: 0.82rem; color: var(--ink-muted); flex: 1; }
+  .at-line, .at-proto { margin: 0; font-size: 0.78rem; color: var(--qingdai-dark); }
+  .at-foot { margin-top: 6px; padding-top: 8px; border-top: 1px dashed var(--border-ink); display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; }
+
+  .block-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+  .articles-mosaic { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 640px) { .articles-mosaic { grid-template-columns: repeat(2, 1fr); } }
+  .art-card { overflow: hidden; display: flex; flex-direction: column; }
+  .art-thumb-169 { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--border-ink); }
+  .art-card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .art-card-body h3 { font-size: 1rem; margin: 0; }
+  .art-card-body p { margin: 0; font-size: 0.84rem; color: var(--ink-muted); }
+
+  .faq-accordion { display: flex; flex-direction: column; gap: 8px; }
+  .faq-item { padding: 12px 16px; }
+  .faq-q { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-weight: 700; font-size: 0.98rem; cursor: pointer; list-style: none; }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-a { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-ink); font-size: 0.9rem; color: var(--ink-muted); }
+  .faq-a p { margin: 0; }
+</style>

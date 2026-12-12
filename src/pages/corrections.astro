@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="内容纠错｜价格变动、失效链接与资料勘误反馈｜机场精选"
+  description="如果您发现机场精选（jichangpick.cc）中的套餐价格过期、客户端版本更新或链接异常，请按本页指引核对与反馈。"
+>
+  <PageHeader
+    title="内容纠错与资料勘误"
+    subtitle="帮助我们保持 12 家品牌档案与客户端教程的准确性。"
+    badge="质量治理"
+    breadcrumbs={[{ label: '内容纠错' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2>一、欢迎反馈的内容范围</h2>
+    <ul>
+      <li>某品牌套餐价格、流量额度或优惠码已发生变更</li>
+      <li>品牌官方注册入口或客户端官方仓库链接无法打开</li>
+      <li>教程步骤与客户端最新界面存在差异</li>
+      <li>5 家“待核验”品牌（云界线、环球梯、闪电鼠、榴莲云、神行加速）的新增公开套餐资料</li>
+    </ul>
+
+    <h2>二、反馈前注意事项</h2>
+    <p>
+      请勿在任何反馈信息中附带您的个人订阅链接、账号密码、付款凭据或验证码。本站仅在核实公开来源后进行内容修订，详见<a href="/contact/">联系我们</a>。
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.22rem; margin: 20px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+</style>

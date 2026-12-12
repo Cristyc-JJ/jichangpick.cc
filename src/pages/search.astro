@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { BRANDS } from '../data/brands';
+import { CLIENTS } from '../data/clients';
+import { HOME_FAQS } from '../data/faqs';
+
+const articles = await getCollection('articles');
+
+const searchIndex = [
+  ...BRANDS.map((b) => ({
+    title: `${b.name} (${b.englishName}) — ${b.tierLabel}`,
+    desc: b.summary,
+    url: `/brands/${b.slug}/`,
+    type: '品牌档案',
+  })),
+  ...articles.map((a) => ({
+    title: a.data.title,
+    desc: a.data.answerFirst,
+    url: `/articles/${a.id}/`,
+    type: a.data.category,
+  })),
+  ...CLIENTS.map((c) => ({
+    title: `${c.name} — ${c.kind}`,
+    desc: `${c.platforms.join(' / ')} · ${c.summary}`,
+    url: `/clients/${c.slug}/`,
+    type: '客户端教程',
+  })),
+  { title: '2026–2027 机场推荐总览', desc: '综合选购逻辑与边缘节点主推解析', url: '/airport-recommend/', type: '专题' },
+  { title: '2026–2027 机场排行榜', desc: '综合、稳定、性价比、月付、新手与专线六维榜单', url: '/airport-ranking/', type: '专题' },
+  { title: '机场套餐价格总览账本', desc: '月付 → 年付 → 一次性固定排序价格表', url: '/airport-prices/', type: '专题' },
+  { title: '机场横向对比', desc: '同口径每 GB 成本与线路资料对照', url: '/airport-comparison/', type: '专题' },
+  { title: 'VPN 与机场有什么区别？', desc: '协议、分流与使用场景完整对照', url: '/vpn-vs-airport/', type: '百科' },
+  { title: 'IPLC / IEPL 专线机场推荐', desc: '专线原理、口径核验与适用人群', url: '/iplc-iepl-airport/', type: '百科' },
+  ...HOME_FAQS.map((f) => ({
+    title: f.question,
+    desc: f.answer,
+    url: '/faq/',
+    type: 'FAQ',
+  })),
+];
+---
+
+<BaseLayout
+  title="站内搜索｜检索机场品牌、套餐价格、客户端与 FAQ｜机场精选"
+  description="机场精选静态站内检索：快速搜索 12 家机场品牌档案、套餐价格、Clash/Shadowrocket 教程与常见问题。"
+  noindex={true}
+>
+  <PageHeader
+    title="站内搜索"
+    subtitle="输入品牌名（如 边缘节点、极连云）、客户端（如 Clash、Shadowrocket）或关键词进行本地即时检索。"
+    badge="静态检索"
+    breadcrumbs={[{ label: '站内搜索' }]}
+  />
+
+  <div class="search-panel ink-card">
+    <label for="pageSearchInput" class="sr-only">输入检索关键词</label>
+    <input
+      id="pageSearchInput"
+      type="search"
+      placeholder="请输入关键词，例如：边缘节点、月付、IPLC、Clash..."
+      class="page-search-input"
+    />
+    <p id="searchStatus" class="search-status">共索引 {searchIndex.length} 条站内内容</p>
+  </div>
+
+  <div id="searchResults" class="search-results">
+    {searchIndex.map((item) => (
+      <a href={item.url} class="sr-card ink-card" data-search={`${item.title} ${item.desc} ${item.type}`.toLowerCase()}>
+        <span class="ink-badge">{item.type}</span>
+        <h3>{item.title}</h3>
+        <p>{item.desc}</p>
+      </a>
+    ))}
+  </div>
+
+  <div id="noResults" class="ink-card empty-box" hidden>
+    <h3>未找到匹配内容</h3>
+    <p>请尝试更简短的关键词，或直接浏览 <a href="/brands/">12 家品牌档案</a> 与 <a href="/sitemap/">HTML 网站地图</a>。</p>
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('pageSearchInput') as HTMLInputElement | null;
+  const cards = document.querySelectorAll<HTMLElement>('#searchResults .sr-card');
+  const statusEl = document.getElementById('searchStatus');
+  const emptyEl = document.getElementById('noResults');
+
+  function applySearch(raw: string) {
+    const q = raw.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach((c) => {
+      const hay = c.dataset.search || '';
+      const match = !q || hay.includes(q);
+      c.hidden = !match;
+      if (match) visible++;
+    });
+    if (statusEl) {
+      statusEl.textContent = q ? `搜索 “${raw}” 共找到 ${visible} 条结果` : `共索引 ${cards.length} 条站内内容`;
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visible > 0;
+    }
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQ = params.get('q') || '';
+  if (input && initialQ) {
+    input.value = initialQ;
+    applySearch(initialQ);
+  }
+
+  input?.addEventListener('input', () => applySearch(input.value));
+</script>
+
+<style>
+  .search-panel { padding: 18px; margin-bottom: 20px; }
+  .page-search-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-ink-strong);
+    background: var(--xuan-elevated);
+    font-size: 1rem;
+    color: var(--ink-black);
+  }
+  .search-status { margin: 10px 0 0; font-size: 0.86rem; color: var(--ink-muted); }
+  .search-results { display: flex; flex-direction: column; gap: 12px; }
+  .sr-card { padding: 16px 18px; display: block; }
+  .sr-card h3 { font-size: 1.08rem; margin: 8px 0 6px; }
+  .sr-card p { margin: 0; font-size: 0.88rem; color: var(--ink-muted); }
+  .empty-box { padding: 24px; text-align: center; }
+</style>

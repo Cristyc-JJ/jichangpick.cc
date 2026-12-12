@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <rect x="2" y="2" width="76" height="76" rx="14" fill="#FCF9F2" stroke="#516A72" stroke-width="2.5"/>
+  <rect x="8" y="8" width="64" height="64" rx="10" fill="none" stroke="#1F1B18" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="40" y="52" font-family="serif" font-size="34" font-weight="bold" fill="#1F1B18" text-anchor="middle">速</text>
+</svg>

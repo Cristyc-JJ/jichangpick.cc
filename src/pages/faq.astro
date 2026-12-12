@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { HOME_FAQS } from '../data/faqs';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: HOME_FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="机场常见问题 FAQ｜购买前核对、订阅导入与排障解答｜机场精选"
+  description="机场精选完整 FAQ 专题：解答新手怎么买机场、边缘节点主推原因、IPLC/IEPL 区别、流量倍率计算与 Clash/小火箭常见问题。"
+  schemas={schemas}
+>
+  <PageHeader
+    title="机场常见问题解答（FAQ）"
+    subtitle="采用“直接结论 + 适用条件”结构，集中解答机场选购、价格、客户端与安全高频疑问。"
+    badge="FAQ 专题"
+    breadcrumbs={[{ label: 'FAQ' }]}
+  />
+
+  <div class="faq-list">
+    {HOME_FAQS.map((faq) => (
+      <details class="faq-box ink-card" open>
+        <summary class="faq-title">
+          <span class="ink-badge">{faq.category}</span>
+          <span>{faq.question}</span>
+        </summary>
+        <p class="faq-body">{faq.answer}</p>
+      </details>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+  .faq-box { padding: 16px 20px; }
+  .faq-title { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-weight: 700; font-size: 1.05rem; cursor: pointer; list-style: none; }
+  .faq-title::-webkit-details-marker { display: none; }
+  .faq-body { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed var(--border-ink); color: var(--ink-muted); }
+</style>

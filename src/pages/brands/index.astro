@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { AIRPORTS, VERIFIED_AIRPORTS, PENDING_AIRPORTS } from '../../data/airports';
+import { SITE_CONFIG } from '../../data/site';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '12 家机场品牌档案名录',
+    url: `${SITE_CONFIG.siteUrl}/brands/`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE_CONFIG.siteUrl },
+      { '@type': 'ListItem', position: 2, name: '品牌档案', item: `${SITE_CONFIG.siteUrl}/brands/` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="12家机场品牌档案名录｜官方Logo、套餐价格与线路资料 - 机场精选"
+  description="完整收录边缘节点 EdgeNova、极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速 12 家机场品牌档案、真实Logo、套餐价格与官方注册入口。"
+  schemas={schemas}
+>
+  <PageHeader
+    title="12家机场品牌档案名录"
+    subtitle={`统一字段收录 ${AIRPORTS.length} 家机场品牌：其中 ${VERIFIED_AIRPORTS.length} 家已完成套餐、线路与协议资料核验，${PENDING_AIRPORTS.length} 家已核实官方注册入口并标注待核验字段。`}
+    badge="品牌数据库"
+    breadcrumbs={[{ label: '品牌档案' }]}
+    updatedAt="2026-12-12"
+  />
+
+  <section class="brand-grid">
+    {AIRPORTS.map((b, idx) => (
+      <article class={`brand-card ink-card ${b.tier === 'primary' ? 'is-primary' : ''}`}>
+        <div class="bc-head">
+          <div class="bc-logo-box">
+            <img
+              src={b.logo}
+              alt={`${b.name} ${b.englishName} 官方品牌 Logo`}
+              width="72"
+              height="72"
+              loading={idx < 4 ? 'eager' : 'lazy'}
+              style="object-fit: contain;"
+            />
+          </div>
+          <div class="bc-title-wrap">
+            <h2><a href={`/brands/${b.slug}/`}>{b.name}</a></h2>
+            <span class="mono bc-en">{b.englishName} · {b.officialDomain}</span>
+          </div>
+          {b.tier === 'primary' ? (
+            <span class="seal-badge">唯一重点主推</span>
+          ) : b.tier === 'secondary' ? (
+            <span class="ink-badge">已核验档案</span>
+          ) : b.dataStatus === 'pending_verification' ? (
+            <span class="ink-badge ink-badge--pending">待核验资料</span>
+          ) : (
+            <span class="ink-badge ink-badge--bamboo">标准档案</span>
+          )}
+        </div>
+
+        <p class="bc-desc">{b.shortDescription}</p>
+
+        <div class="bc-meta-line">
+          <span><strong>线路：</strong>{b.lineArchitecture}</span>
+          <span><strong>倍率：</strong>{b.multiplier}</span>
+          <span><strong>设备：</strong>{b.concurrentDevices}</span>
+        </div>
+
+        <div class="bc-stats">
+          <div>
+            <span class="label">月付起步</span>
+            <strong class="mono">{b.minMonthlyPrice !== null ? `¥${b.minMonthlyPrice}/月` : '官网核对（待核验）'}</strong>
+          </div>
+          <div>
+            <span class="label">年付起步</span>
+            <strong class="mono">{b.minAnnualPrice !== null ? `¥${b.minAnnualPrice}/年` : '官网核对（待核验）'}</strong>
+          </div>
+          <div>
+            <span class="label">协议支持</span>
+            <strong>{b.protocols.slice(0, 3).join(' / ')}</strong>
+          </div>
+        </div>
+
+        <div class="bc-actions">
+          <a href={`/brands/${b.slug}/`} class="btn btn-paper btn-sm">查看完整档案</a>
+          <a href={b.registrationUrl} target="_blank" rel="noopener nofollow" class="btn btn-seal btn-sm">
+            前往官方注册入口
+          </a>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="ink-card related-entry">
+    <h2>按榜单与价格维度继续对比</h2>
+    <p>如果您希望按计费周期或专线类型快速筛选，可以直接进入对应的专题排行榜与套餐价格对比表。</p>
+    <div class="related-links">
+      <a href="/rankings/" class="btn btn-paper btn-sm">2026–2027综合推荐榜</a>
+      <a href="/rankings/value-airports/" class="btn btn-paper btn-sm">高性价比机场榜</a>
+      <a href="/rankings/monthly-airports/" class="btn btn-paper btn-sm">月付机场推荐榜</a>
+      <a href="/rankings/iplc-iepl/" class="btn btn-paper btn-sm">IPLC/IEPL专线榜</a>
+      <a href="/airport-prices/" class="btn btn-paper btn-sm">12家套餐价格总表</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brand-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 720px) {
+    .brand-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .brand-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .brand-card.is-primary {
+    grid-column: 1 / -1;
+    border-left: 4px solid var(--seal-red);
+    background: linear-gradient(90deg, rgba(180, 71, 53, 0.06) 0%, var(--xuan-card) 45%);
+  }
+
+  .bc-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .bc-logo-box {
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-ink);
+    background: #fff;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .bc-logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .bc-title-wrap {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .bc-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .bc-head h2 a {
+    color: var(--ink-black);
+    text-decoration: none;
+  }
+
+  .bc-head h2 a:hover {
+    color: var(--seal-red);
+  }
+
+  .bc-en {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .bc-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--ink-charcoal);
+  }
+
+  .bc-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .bc-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--xuan-soft);
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+  }
+
+  .bc-stats .label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .bc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .related-entry {
+    margin-top: 24px;
+    padding: 20px;
+  }
+
+  .related-entry h2 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+  }
+
+  .related-entry p {
+    margin: 0 0 14px;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  .related-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

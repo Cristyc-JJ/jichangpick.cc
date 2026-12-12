@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { PRIMARY_BRAND, VERIFIED_BRANDS } from '../data/brands';
+import { CLIENTS } from '../data/clients';
+---
+
+<BaseLayout
+  title="Clash 机场推荐｜Clash Verge Rev / Mihomo / Shadowrocket 兼容指南｜机场精选"
+  description="Clash 机场推荐专题：整理支持 Clash Verge Rev、Mihomo Party、FlClash 与 iOS Shadowrocket 通用订阅的机场品牌与官方客户端下载渠道。"
+>
+  <PageHeader
+    title="Clash 机场推荐与通用订阅兼容指南"
+    subtitle="面向 Clash Verge Rev、Mihomo Party、FlClash 及 iOS Shadowrocket 用户，区分官方客户端与通用订阅格式。"
+    badge="客户端生态"
+    breadcrumbs={[{ label: '机场推荐', href: '/airport-recommend/' }, { label: 'Clash 机场推荐' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2>一、为什么建议选择支持通用 Clash / Mihomo 订阅的机场？</h2>
+    <p>
+      通用订阅机场允许你在 Windows、macOS、Android、iOS 甚至 OpenWrt 软路由上自由选用开源客户端（如 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a>、<a href="/clients/flclash/">FlClash</a>），无需受限于单一闭源专属软件，也方便随时配置自定义规则分流与 TUN 模式。
+    </p>
+
+    <h2>二、主推与兼容品牌参考</h2>
+    <p>
+      全站主推 <strong><a href={`/brands/${PRIMARY_BRAND.slug}/`}>{PRIMARY_BRAND.name}</a></strong> 及 {VERIFIED_BRANDS.slice(1).map((b) => b.name).join('、')} 均在档案中标注支持第三方通用订阅导入。
+    </p>
+
+    <h2>三、推荐官方客户端清单</h2>
+    <ul>
+      {CLIENTS.slice(0, 6).map((c) => (
+        <li>
+          <a href={`/clients/${c.slug}/`}><strong>{c.name}</strong></a>（{c.platforms.join(' / ')} · 内核：{c.core}）
+        </li>
+      ))}
+    </ul>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.28rem; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+</style>

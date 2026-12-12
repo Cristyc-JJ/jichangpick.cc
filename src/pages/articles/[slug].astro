@@ -1,0 +1,296 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { SITE_CONFIG } from '../../data/site';
+import { PRIMARY_BRAND } from '../../data/brands';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, allArticles: articles },
+  }));
+}
+
+const { entry, allArticles } = Astro.props;
+const { Content } = await render(entry);
+
+const related = allArticles.filter((a) => entry.data.relatedArticles.includes(a.id));
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: entry.data.title,
+    description: entry.data.description,
+    datePublished: entry.data.pubDate,
+    dateModified: entry.data.updatedDate,
+    image: `${SITE_CONFIG.siteUrl}${entry.data.cover}`,
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.brandName,
+      url: SITE_CONFIG.siteUrl,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE_CONFIG.siteUrl },
+      { '@type': 'ListItem', position: 2, name: '选购文章', item: `${SITE_CONFIG.siteUrl}/articles/` },
+      { '@type': 'ListItem', position: 3, name: entry.data.title, item: `${SITE_CONFIG.siteUrl}/articles/${entry.id}/` },
+    ],
+  },
+];
+
+if (entry.data.faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: entry.data.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={entry.data.seoTitle}
+  description={entry.data.description}
+  schemas={schemas}
+>
+  <PageHeader
+    title={entry.data.title}
+    subtitle={entry.data.description}
+    badge={entry.data.category}
+    breadcrumbs={[{ label: '选购文章', href: '/articles/' }, { label: entry.data.primaryKeyword }]}
+    updatedAt={entry.data.updatedDate}
+  />
+
+  <article class="article-shell ink-card">
+    <div class="cover-frame">
+      <img
+        src={entry.data.cover}
+        alt={entry.data.coverAlt}
+        width="1200"
+        height="675"
+        loading="eager"
+      />
+    </div>
+
+    <div class="answer-first-box">
+      <span class="seal-badge">核心结论（Answer First）</span>
+      <p>{entry.data.answerFirst}</p>
+    </div>
+
+    <div class="article-prose">
+      <Content />
+    </div>
+
+    <!-- 主推品牌资料引用提示 -->
+    <aside class="brand-ref-box">
+      <div>
+        <span class="seal-badge">重点主推档案引用</span>
+        <h3>{PRIMARY_BRAND.name} {PRIMARY_BRAND.englishName}</h3>
+        <p>
+          月付 ¥{PRIMARY_BRAND.minMonthlyPrice}（{PRIMARY_BRAND.minMonthlyQuotaGb}GB）起，年付 ¥{PRIMARY_BRAND.minAnnualPrice} 起，全线标注 1 倍率与不限设备数。
+        </p>
+      </div>
+      <div class="br-actions">
+        <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn btn-paper btn-sm">查看品牌档案</a>
+        <a href={PRIMARY_BRAND.officialUrl} target="_blank" rel="noopener" class="btn btn-seal btn-sm">官方注册入口</a>
+      </div>
+    </aside>
+
+    {entry.data.faqs.length > 0 && (
+      <section class="article-faqs" aria-label="延伸问答">
+        <h2>常见问题与核对解答</h2>
+        <div class="faq-stack">
+          {entry.data.faqs.map((f) => (
+            <details class="faq-row" open>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <footer class="article-meta-foot">
+      <p><strong>信息来源与待核实字段说明：</strong>{entry.data.sources}</p>
+      <p><strong>最后更新日期：</strong><span class="mono">{entry.data.updatedDate}</span></p>
+    </footer>
+  </article>
+
+  {related.length > 0 && (
+    <section class="related-section" aria-label="相关阅读">
+      <div class="section-head">
+        <h2>相关深度阅读</h2>
+        <a href="/articles/">查看全部文章 →</a>
+      </div>
+      <div class="related-grid">
+        {related.map((r) => (
+          <a href={`/articles/${r.id}/`} class="rel-card ink-card">
+            <img src={r.data.cover} alt={r.data.coverAlt} width="1200" height="675" loading="lazy" />
+            <div class="rel-body">
+              <span class="ink-badge">{r.data.category}</span>
+              <h3>{r.data.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .article-shell {
+    padding: 20px 22px;
+    margin-bottom: 28px;
+  }
+  .cover-frame {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-ink);
+    margin-bottom: 18px;
+  }
+  .cover-frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .answer-first-box {
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    background: rgba(220, 231, 226, 0.38);
+    border-left: 4px solid var(--seal-red);
+    margin-bottom: 20px;
+  }
+  .answer-first-box p {
+    margin: 8px 0 0;
+    font-weight: 500;
+  }
+  .article-prose :global(h2) {
+    font-size: 1.28rem;
+    margin: 24px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border-ink);
+  }
+  .article-prose :global(h3) {
+    font-size: 1.08rem;
+    margin: 18px 0 8px;
+    color: var(--qingdai-dark);
+  }
+  .article-prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    display: block;
+    overflow-x: auto;
+  }
+  .article-prose :global(th),
+  .article-prose :global(td) {
+    padding: 10px 12px;
+    border: 1px solid var(--border-ink);
+    text-align: left;
+  }
+  .article-prose :global(th) {
+    background: rgba(220, 231, 226, 0.55);
+  }
+  .brand-ref-box {
+    margin: 24px 0;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(180, 71, 53, 0.35);
+    background: rgba(180, 71, 53, 0.04);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-ref-box h3 {
+    margin: 6px 0 4px;
+    font-size: 1.12rem;
+  }
+  .brand-ref-box p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+  .br-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 0.84rem;
+  }
+  .article-faqs h2 {
+    font-size: 1.22rem;
+    margin: 22px 0 12px;
+  }
+  .faq-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .faq-row {
+    padding: 12px 14px;
+    border: 1px solid var(--border-ink);
+    border-radius: var(--radius-sm);
+    background: var(--xuan-elevated);
+  }
+  .faq-row summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .faq-row p {
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+  .article-meta-foot {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-ink);
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+  .article-meta-foot p {
+    margin: 4px 0;
+  }
+  .related-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) {
+    .related-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .rel-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .rel-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .rel-body {
+    padding: 12px 14px;
+  }
+  .rel-body h3 {
+    font-size: 0.98rem;
+    margin: 6px 0 0;
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { VERIFIED_BRANDS } from '../data/brands';
+---
+
+<BaseLayout
+  title="高性价比机场推荐｜单位流量成本核算与周期选择指南｜机场精选"
+  description="高性价比机场怎么选？机场精选以“每 GB 成本、倍率口径与套餐梯度”同口径核算 7 家已核验品牌，拒绝只看标价不看倍率的伪性价比。"
+>
+  <PageHeader
+    title="高性价比机场推荐：单位流量成本同口径核算"
+    subtitle="性价比不只看月付起步价，更要看每 GB 实际单价、节点倍率（1x vs 高倍率）以及设备数限制。"
+    badge="性价比专题"
+    breadcrumbs={[{ label: '机场推荐', href: '/airport-recommend/' }, { label: '高性价比机场' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <h2>一、什么是真正的机场性价比？</h2>
+    <p>
+      很多用户容易被“10 元 500GB”迷惑，却忽略了节点 3x/5x 倍率导致实际可用流量缩水。真正的高性价比应当同时满足：<strong>1 倍率计费、不限同时在线设备数、清晰的月付/年付梯度</strong>。
+    </p>
+
+    <h2>二、已核验品牌入门档每 GB 成本对照</h2>
+    <div class="table-scroll">
+      <table class="ink-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>入门月付</th>
+            <th>标称月流量</th>
+            <th>每 GB 成本 (1x)</th>
+            <th>档案入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {VERIFIED_BRANDS.map((b) => (
+            <tr>
+              <td><strong>{b.name}</strong> {b.tier === 'primary' && <span class="seal-badge">主推</span>}</td>
+              <td class="mono">¥{b.minMonthlyPrice}</td>
+              <td class="mono">{b.minMonthlyQuotaGb}GB</td>
+              <td class="mono">¥{(b.minMonthlyPrice! / b.minMonthlyQuotaGb!).toFixed(3)} / GB</td>
+              <td><a href={`/brands/${b.slug}/`}>看全部梯度 →</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .prose-card h2 { font-size: 1.28rem; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-ink); }
+  .prose-card h2:first-child { margin-top: 0; }
+</style>

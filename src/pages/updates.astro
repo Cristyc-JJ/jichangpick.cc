@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="更新记录｜全站资料核验与版本迭代日志｜机场精选"
+  description="机场精选（jichangpick.cc）真实更新日志：记录全站架构上线、12 家品牌档案导入与客户端指南核验日期。"
+>
+  <PageHeader
+    title="全站更新记录"
+    subtitle="仅记录真实发生的内容建设与数据核验变更，不伪造每日刷新日期。"
+    badge="更新日志"
+    breadcrumbs={[{ label: '更新记录' }]}
+  />
+
+  <article class="prose-card ink-card">
+    <div class="log-item">
+      <span class="seal-badge">2026-12-12</span>
+      <h3>jichangpick.cc 机场推荐排行榜与 12 家品牌档案正式上线</h3>
+      <ul>
+        <li>完成以 2026–2027 机场推荐排行榜为核心的首页与 8 大分类排行榜专题建设。</li>
+        <li>完成唯一重点主推品牌「边缘节点 EdgeNova」与全部 12 家机场品牌官方 Logo 及独立档案录入（7 家完整套餐档案 + 5 家官方入口待核验）。</li>
+        <li>上线 20 篇原创深度选购文章、9 款核心客户端官方指南、静态站内搜索、HTML 网站地图与三栏页脚。</li>
+      </ul>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card { padding: 24px 26px; }
+  .log-item h3 { margin: 10px 0; font-size: 1.18rem; }
+  .log-item ul { margin: 0; padding-left: 18px; color: var(--ink-muted); }
+  .log-item li { margin-bottom: 6px; }
+</style>

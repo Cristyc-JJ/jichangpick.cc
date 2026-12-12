@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404)｜机场精选"
+  description="您访问的页面不存在或已迁移，请返回机场精选首页或查看 HTML 网站地图。"
+  noindex={true}
+>
+  <section class="ink-card not-found">
+    <div class="nf-seal" aria-hidden="true">空</div>
+    <h1>404 · 此处山岚未至，页面未找到</h1>
+    <p>您访问的链接可能已调整或拼写有误，可通过下方入口回到主要专题。</p>
+    <div class="nf-actions">
+      <a href="/" class="btn btn-seal">返回首页</a>
+      <a href="/brands/" class="btn btn-paper">12 家品牌档案</a>
+      <a href="/sitemap/" class="btn btn-ink">HTML 网站地图</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .nf-seal {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 16px;
+    border-radius: 12px;
+    background: var(--seal-red);
+    color: var(--xuan-paper);
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+</style>

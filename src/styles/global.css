@@ -1,0 +1,402 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--xuan-paper);
+  color: var(--ink-black);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(220, 231, 226, 0.52) 0%, transparent 45%),
+    radial-gradient(circle at 88% 8%, rgba(201, 212, 215, 0.38) 0%, transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(220, 231, 226, 0.32) 0%, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--qingdai-dark);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-ink);
+}
+
+a:hover {
+  color: var(--seal-red);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--seal-red);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--ink-black);
+  line-height: 1.35;
+  margin-top: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 16px;
+  background: var(--seal-red);
+  color: var(--xuan-paper);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  z-index: 1000;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: var(--xuan-paper);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 主内容 + 右侧山水卷轴情报侧栏 */
+.portal-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  padding-top: 18px;
+  padding-bottom: 42px;
+}
+
+@media (min-width: 1080px) {
+  .portal-shell {
+    grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+    align-items: start;
+  }
+}
+
+.portal-main {
+  min-width: 0;
+}
+
+/* 宣纸卡片与淡墨晕染 */
+.ink-card {
+  background: var(--xuan-card);
+  border: 1px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-ink-sm);
+  position: relative;
+  transition: transform 0.28s var(--ease-ink), box-shadow 0.28s var(--ease-ink), border-color 0.28s var(--ease-ink);
+}
+
+.ink-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-ink-md);
+  border-color: rgba(81, 106, 114, 0.35);
+}
+
+/* 朱砂印章与青黛标签 */
+.seal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--seal-red);
+  color: var(--xuan-paper);
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(180, 71, 53, 0.22);
+}
+
+.seal-badge--outline {
+  background: rgba(180, 71, 53, 0.08);
+  color: var(--seal-red);
+  border: 1px solid rgba(180, 71, 53, 0.35);
+  box-shadow: none;
+}
+
+.ink-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--mist-cyan);
+  color: var(--qingdai-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(81, 106, 114, 0.2);
+}
+
+.ink-badge--bamboo {
+  background: rgba(110, 139, 116, 0.14);
+  color: #3E5A44;
+  border-color: rgba(110, 139, 116, 0.3);
+}
+
+.ink-badge--pending {
+  background: rgba(139, 131, 120, 0.12);
+  color: var(--ink-muted);
+  border-color: rgba(139, 131, 120, 0.25);
+}
+
+/* 全站按钮动态系统（朱砂/墨色扩散 + 印章按压 + 宣纸青墨填充） */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s var(--ease-ink), box-shadow 0.24s var(--ease-ink), background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
+  text-align: center;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 253, 248, 0.25) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.65);
+  transition: opacity 0.3s var(--ease-ink), transform 0.35s var(--ease-ink);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-seal {
+  background: var(--seal-red);
+  color: var(--xuan-paper);
+  box-shadow: var(--shadow-seal);
+  border-color: rgba(150, 54, 38, 0.3);
+}
+
+.btn-seal:hover {
+  background: var(--seal-red-hover);
+  color: var(--xuan-paper);
+  box-shadow: 0 8px 24px rgba(180, 71, 53, 0.34);
+}
+
+.btn-ink {
+  background: var(--ink-black);
+  color: var(--xuan-paper);
+  box-shadow: 0 4px 14px rgba(31, 27, 24, 0.18);
+}
+
+.btn-ink:hover {
+  background: var(--qingdai-dark);
+  color: var(--xuan-paper);
+  box-shadow: 0 8px 22px rgba(59, 80, 87, 0.28);
+}
+
+.btn-paper {
+  background: var(--xuan-elevated);
+  color: var(--ink-black);
+  border-color: var(--border-ink-strong);
+}
+
+.btn-paper:hover {
+  background: rgba(220, 231, 226, 0.85);
+  border-color: var(--qingdai);
+  color: var(--qingdai-dark);
+}
+
+/* 章节标题与山水分隔线 */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  background-image: url('/images/ink/mountain-divider.svg');
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: min(100%, 620px) 22px;
+}
+
+.section-head h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  margin: 0;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+}
+
+/* 表格横向滚动容器 */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  background: var(--xuan-elevated);
+}
+
+.ink-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 620px;
+}
+
+.ink-table th,
+.ink-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-ink);
+  vertical-align: top;
+}
+
+.ink-table th {
+  background: rgba(220, 231, 226, 0.55);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--ink-black);
+  white-space: nowrap;
+}
+
+.ink-table tr:last-child td {
+  border-bottom: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 云雾动态系统（30-50s 缓慢漂浮） */
+@keyframes cloudDriftLeft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-22px, -4px, 0);
+    opacity: 0.92;
+  }
+}
+
+@keyframes cloudDriftRight {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(24px, 3px, 0);
+    opacity: 0.88;
+  }
+}
+
+.cloud-drift-left {
+  animation: cloudDriftLeft 36s ease-in-out infinite;
+}
+
+.cloud-drift-right {
+  animation: cloudDriftRight 44s ease-in-out infinite;
+}
+
+/* 滚动进入淡入（IntersectionObserver 控制） */
+[data-ink-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s var(--ease-ink), transform 0.6s var(--ease-ink);
+}
+
+[data-ink-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cloud-drift-left,
+  .cloud-drift-right,
+  .ink-card,
+  .btn,
+  .btn::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-ink-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0 14px;
+  }
+  .portal-shell {
+    padding-top: 14px;
+    padding-bottom: 40px;
+  }
+  .cloud-drift-left,
+  .cloud-drift-right {
+    animation-duration: 50s;
+  }
+}

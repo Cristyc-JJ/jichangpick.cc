@@ -1,0 +1,48 @@
+---
+import RankingTopicTemplate from '../../components/RankingTopicTemplate.astro';
+import { VERIFIED_AIRPORTS } from '../../data/airports';
+
+const sorted = [...VERIFIED_AIRPORTS].sort((a, b) => {
+  const costA = (a.minMonthlyPrice ?? 999) / (a.minMonthlyQuotaGb ?? 1);
+  const costB = (b.minMonthlyPrice ?? 999) / (b.minMonthlyQuotaGb ?? 1);
+  return costA - costB;
+});
+
+const rows = sorted.map((b) => {
+  const perGb = ((b.minMonthlyPrice ?? 0) / (b.minMonthlyQuotaGb ?? 1)).toFixed(3);
+  return {
+    brand: b,
+    highlightMetric: `¥${perGb} / GB (入门月付 ¥${b.minMonthlyPrice}/${b.minMonthlyQuotaGb}GB)`,
+    criteriaNote: `年付起步 ¥${b.minAnnualPrice} (${b.minAnnualQuotaGb}GB/月) · 倍率 ${b.multiplier}`,
+  };
+});
+---
+
+<RankingTopicTemplate
+  title="高性价比机场排行榜｜入门月付每GB成本与套餐周期对比 - 机场精选"
+  description="高性价比机场排行榜：按入门月付实际价格与标称流量同口径计算每 GB 成本，对比 7 家已核验品牌的真实性价比。"
+  h1="高性价比机场排行榜"
+  subtitle="以套餐实际价格、流量额度和计费周期为客观依据，按入门月付每 GB 成本由低到高排列（1 倍率口径）。"
+  badge="性价比榜"
+  breadcrumbLabel="高性价比机场"
+  canonicalPath="/rankings/value-airports/"
+  introParagraphs={[
+    '真正的性价比不是“月付最低几块钱”，而是单位流量成本与使用规则的平衡。如果某款套餐虽然便宜但限制 1 台设备或存在 2x 倍率，实际可用成本反而会翻倍。',
+    '本页将 7 家已核验品牌的入门月付档位统一换算为每 GB 单价（均按档案标注 1 倍率计），同时提示各品牌限制条款。',
+  ]}
+  criteriaList={[
+    '公式：入门月付每 GB 成本 = 入门月付实付价 ÷ 每月标称流量 (GB)。',
+    '边缘节点另有 ¥22/120GB 极界标准版（折合 ¥0.183/GB），比 ¥15 体验包（¥0.300/GB）单价更低。',
+    '同时核对各品牌的退款政策与长周期价格倒挂风险。',
+  ]}
+  rows={rows}
+  metricColumnLabel="入门月付每 GB 成本"
+  faqs={[
+    { q: '为什么边缘节点排在表里单价不是最低，却是全站主推？', a: '因为边缘节点 ¥15/50GB 是专门降低试错门槛的体验小包；切换到极界标准版 ¥22/120GB（¥0.183/GB）或 ¥98 年付（¥0.181/GB）后单价立刻大幅下降，且兼顾 1 倍率与不限时备用包。' },
+    { q: '极连云和光年梯 ¥18 档性价比很高，有什么需要注意的？', a: '两家历史档案均明确标注“无退款”或“开通后不退款”，购买前需先确认本地网络兼容性。' },
+  ]}
+  relatedArticles={[
+    { title: '机场每GB流量成本计算：不同套餐周期如何进行横向比较', href: '/articles/07-per-gb-cost-calculation/' },
+    { title: '机场套餐实际成本怎么算：月付、年付和一次性流量统一比较', href: '/articles/06-monthly-annual-onetime-cost/' },
+  ]}
+/>

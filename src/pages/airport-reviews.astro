@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { BRANDS } from '../data/brands';
+---
+
+<BaseLayout
+  title="机场评测中心｜12 家机场资料分析、证据口径与独立档案入口｜机场精选"
+  description="机场精选评测中心：坚持“无独立实测不伪造测速”原则，提供 12 家机场的公开资料核验、价格矛盾排查与购买前检查清单。"
+>
+  <PageHeader
+    title="机场评测与资料分析中心"
+    subtitle="每一家品牌的评测结论均基于“资料来源—价格核算—适用边界—风险提示”四段式证据结构，绝不编造虚假跑分。"
+    badge="评测实验室"
+    breadcrumbs={[{ label: '机场评测' }]}
+  />
+
+  <section class="ink-card method-intro">
+    <h2>评测证据分级声明</h2>
+    <p>
+      本轮站点建设阶段，本站未执行独立订阅购买与多时段晚高峰测速，因此所有品牌页面均明确标注为<strong>“公开资料分析与档案核验”</strong>，绝不使用“亲测通过”“晚高峰 4K 秒开”等未经核实的话术。
+    </p>
+  </section>
+
+  <section class="review-grid">
+    {BRANDS.map((b) => (
+      <article class="review-card ink-card">
+        <div class="rc-head">
+          <h3><a href={`/brands/${b.slug}/`}>{b.name} 资料分析</a></h3>
+          <span class={b.dataStatus === 'verified_archive' ? 'ink-badge ink-badge--bamboo' : 'ink-badge ink-badge--pending'}>
+            {b.dataStatus === 'verified_archive' ? '档案完整' : '待核验'}
+          </span>
+        </div>
+        <p>{b.summary}</p>
+        <div class="rc-foot">
+          <a href={`/brands/${b.slug}/`}>阅读完整档案 →</a>
+          <a href={b.officialUrl} target="_blank" rel="noopener">官方入口</a>
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .method-intro {
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    border-left: 4px solid var(--qingdai);
+  }
+  .method-intro h2 {
+    font-size: 1.15rem;
+    margin: 0 0 8px;
+  }
+  .method-intro p {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 680px) {
+    .review-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .review-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .rc-head h3 {
+    font-size: 1.08rem;
+    margin: 0;
+  }
+  .review-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+  .rc-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+</style>
